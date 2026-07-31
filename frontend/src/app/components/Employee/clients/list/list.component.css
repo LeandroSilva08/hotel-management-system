@@ -1,0 +1,37 @@
+.full-width-table {
+    width: 100%;
+    overflow-x: auto; /* Adiciona barra de rolagem horizontal se necessário */
+  }
+  
+  .mat-elevation-z8 {
+    width: 100%;
+    max-width: 1200px; /* Limite máximo de largura para telas maiores */
+    margin: 0 auto; /* Centraliza o contêiner horizontalmente */
+    padding: 16px; /* Adiciona espaçamento interno */
+    box-sizing: border-box; /* Inclui padding e border no cálculo da largura */
+  }
+  
+  .flex {
+    display: flex;
+    justify-content: flex-end;
+    padding: 8px;
+  }
+  
+  button[mat-raised-button] {
+    margin-right: 8px; /* Adiciona espaço entre os botões */
+  }
+  
+  @media (max-width: 768px) {
+    .mat-elevation-z8 {
+      padding: 8px; /* Reduz o padding em telas menores */
+    }
+  
+    .flex {
+      justify-content: center; /* Centraliza o botão Criar em telas menores */
+    }
+  
+    button[mat-raised-button] {
+      margin: 4px 0; /* Ajusta o espaçamento em telas menores */
+    }
+  }
+  

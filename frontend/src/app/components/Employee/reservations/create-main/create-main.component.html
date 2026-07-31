@@ -1,0 +1,37 @@
+<div class="p-8">
+  <div class="shadow">
+    <span class="app-title">Reservas</span>
+
+    <!-- Mostra a mensagem de erro apenas se houver um erro -->
+    <div class="error-message" *ngIf="showErrorMessage">
+      {{ errorMessage }}
+    </div>
+    
+    <!-- Botão para adicionar nova reserva -->
+    <button mat-raised-button color="primary" class="button-add" (click)="openCreateDialog()">Adicionar Reserva</button>
+
+    <!-- Seção para cada reserva -->
+    <div *ngFor="let reservation of reservations; let i = index" class="reservation-section">
+      <div class="reservation-header">
+        <!-- Botão para exibir detalhes da reserva -->
+        <button mat-raised-button color="primary" class="mr-2" (click)="openCreateDialog(reservation, i)">
+          {{ reservation.petName }}
+        </button>
+        <button mat-raised-button color="warn" (click)="deleteReservation(reservation)">Remover</button>
+      </div>
+    </div>
+
+    <!-- Seção para mostrar o total de preço -->
+    <div class="total-price-section">
+      <label>Total Price: {{ totalPrice }}€</label>
+    </div>
+
+    <!-- Botão para confirmar reservas -->
+    <div class="confirm-button-section">
+      <button mat-raised-button color="primary" (click)="reserveAll()">Confirmar</button>
+    </div>
+
+    <!-- Mensagem caso não haja reservas -->
+    <p class="no-reservations" *ngIf="reservations.length === 0">Não há reservas para exibir.</p>
+  </div>
+</div>

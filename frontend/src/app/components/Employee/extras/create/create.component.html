@@ -1,0 +1,31 @@
+<div class="p-8 mt-4">
+    <div class="shadow p-6">
+      <span class="app-title">Happy Animals</span>
+      <form [formGroup]="extraForm" (ngSubmit)="save()">
+        <div class="w-full flex flex-wrap">
+          <mat-form-field class="w-full large-field">
+            <mat-label>Nome</mat-label>
+            <input type="text" matInput placeholder="Name" formControlName="name" required />
+          </mat-form-field>
+        </div>
+        <div class="w-full flex flex-wrap">
+          <div class="w-full pr-4">
+            <mat-form-field class="w-full">
+              <mat-label>Descrição</mat-label>
+              <input type="text" matInput placeholder="description" formControlName="description" required />
+            </mat-form-field>
+          </div>
+          <div class="w-full pl-4">
+            <mat-form-field class="w-full">
+              <mat-label>Preço</mat-label>
+              <input type="number" matInput placeholder="price" formControlName="price" required />
+            </mat-form-field>
+          </div>
+        </div>
+        <div class="flex justify-center mt-4">
+            <button mat-raised-button color="primary" [disabled]="!extraForm.valid">Criar</button>
+          </div>
+      </form>
+    </div>
+  </div>
+  

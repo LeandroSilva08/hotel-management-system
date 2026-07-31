@@ -1,0 +1,43 @@
+<div class="p-8 mt-4">
+    <div class="shadow p-6">
+      <span class="app-title">Criação de Pacotes de Serviço</span>
+      <form [formGroup]="packageForm" (ngSubmit)="save()">
+        <div class="w-full flex flex-wrap">
+          <mat-form-field class="w-full large-field">
+            <mat-label>Nome</mat-label>
+            <input type="text" matInput placeholder="Name" formControlName="name" required />
+          </mat-form-field>
+        </div>
+        <div class="w-full flex flex-wrap">
+          <div class="w-full pr-4">
+            <mat-form-field class="w-full">
+              <mat-label>Descrição</mat-label>
+              <input type="text" matInput placeholder="description" formControlName="description" required />
+            </mat-form-field>
+          </div>
+          <div class="w-full pl-4">
+            <mat-form-field class="w-full">
+              <mat-label>Preço</mat-label>
+              <input type="number" matInput placeholder="price" formControlName="price" required />
+            </mat-form-field>
+          </div>
+          <div class="w-full pl-4">
+            <mat-form-field class="w-full">
+              <mat-label>Tipo</mat-label>
+              <mat-select placeholder="type" formControlName="type" required>
+                <mat-option value="deluxe">Deluxe</mat-option>
+                <mat-option value="premium">Premium</mat-option>
+                <mat-option value="standard">Standard</mat-option>
+                <mat-option value="basic">Basic</mat-option>
+                <mat-option value="luxury">Luxury</mat-option>
+              </mat-select>
+            </mat-form-field>
+          </div>
+        </div>
+        <div class="flex justify-center mt-4">
+          <button mat-raised-button color="primary" [disabled]="!packageForm.valid">Criar</button>
+        </div>
+      </form>
+    </div>
+  </div>
+  

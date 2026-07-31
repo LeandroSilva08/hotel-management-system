@@ -1,0 +1,51 @@
+<div class="mat-elevation-z8">
+  <div class="flex justify-end p8">
+    <button routerLink="/hotels/create" mat-icon-button color="primary"><mat-icon>add</mat-icon></button>
+  </div>
+  <table mat-table [dataSource]="dataSource" matSort class="full-width-table" #tableSort="matSort">
+
+    <!-- Nome Column -->
+    <ng-container matColumnDef="name">
+      <th mat-header-cell *matHeaderCellDef mat-sort-header> Nome </th>
+      <td mat-cell *matCellDef="let element"> {{element.name}} </td>
+    </ng-container>
+
+    <!-- Morada Column -->
+    <ng-container matColumnDef="Address">
+      <th mat-header-cell *matHeaderCellDef mat-sort-header> Morada </th>
+      <td mat-cell *matCellDef="let element">
+        {{ element.address.street }}, {{ element.address.city }}, {{ element.address.country }} {{ element.address.postalCode }}
+      </td>
+    </ng-container>
+
+    <!-- Coluna Quartos -->
+    <ng-container matColumnDef="bedrooms">
+      <th mat-header-cell *matHeaderCellDef> Quartos </th>
+      <td mat-cell *matCellDef="let hotel">
+        <button mat-icon-button color="primary" (click)="openBedroomDialog(hotel.bedrooms)"><mat-icon>visibility</mat-icon></button>
+      </td>
+    </ng-container>
+
+    <!-- Coluna Extras -->
+    <ng-container matColumnDef="extras">
+      <th mat-header-cell *matHeaderCellDef> Extras </th>
+      <td mat-cell *matCellDef="let hotel">
+        <button mat-icon-button color="primary" (click)="openExtraDialog(hotel.extras, 'list', hotel._id)"><mat-icon>visibility</mat-icon></button>
+      </td>
+    </ng-container>
+
+    <!-- Coluna Ação -->
+    <ng-container matColumnDef="Action">
+      <th mat-header-cell *matHeaderCellDef> Ação </th>
+      <td mat-cell *matCellDef="let hotel">
+        <button mat-icon-button color="primary" (click)="viewDetails(hotel)"><mat-icon>edit</mat-icon></button>
+      </td>
+    </ng-container>
+
+    <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+    <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+  </table>
+
+  <mat-paginator [pageSizeOptions]="[5, 10, 20]" showFirstLastButtons aria-label="Select page of hotels">
+  </mat-paginator>
+</div>

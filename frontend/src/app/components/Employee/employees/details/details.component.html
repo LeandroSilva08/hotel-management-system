@@ -1,0 +1,30 @@
+<div class="profile-container">
+  <h2>Perfil do Utilizador</h2>
+  
+  <div *ngIf="profile">
+    <form (ngSubmit)="updateProfile()">
+      <div class="form-group">
+        <label for="username">Nome do Funcionário:</label>
+        <input id="username" class="form-control" [(ngModel)]="updatedProfile.username" [ngModelOptions]="{ standalone: true }" required placeholder="{{ updatedProfile.username }}">
+      </div>
+      <div class="form-group">
+        <label for="email">Email:</label>
+        <input id="email" class="form-control" [(ngModel)]="updatedProfile.email" [ngModelOptions]="{ standalone: true }" required placeholder="{{ updatedProfile.email }}">
+      </div>
+      <div><label for="Admin">Admin: {{ profile.admin ? 'Sim' : 'Não' }}</label></div>
+      <div class="form-group">
+        <label for="active">Estado:</label>
+        <select id="active" class="form-control" [(ngModel)]="updatedProfile.active" [ngModelOptions]="{ standalone: true }" required>
+          <option [ngValue]="true">Ativo</option>
+          <option [ngValue]="false">Inativo</option>
+        </select>
+      </div>
+
+      <button type="submit" class="btn btn-primary">Atualizar Perfil</button>
+    </form>
+  </div>
+
+  <div *ngIf="!profile">
+    <p>Carregando perfil...</p>
+  </div>
+</div>

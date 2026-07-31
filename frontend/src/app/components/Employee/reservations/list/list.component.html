@@ -1,0 +1,108 @@
+<div class="mat-elevation-z8">
+  <div class="flex justify-end p8">
+    <button routerLink="/reservation/create" mat-icon-button color="primary"><mat-icon>add</mat-icon></button>
+  </div>
+  <div style="overflow-x: auto;">
+    <table mat-table [dataSource]="dataSource" matSort class="full-width-table">
+      <ng-container matColumnDef="Address">
+        <th mat-header-cell *matHeaderCellDef mat-sort-header>Local</th>
+        <td mat-cell *matCellDef="let element">
+          {{ element.address?.street }}, {{ element.address?.city }}, {{ element.address?.country }} {{ element.address?.postalCode }}
+        </td>
+      </ng-container>
+
+    <ng-container matColumnDef="bedroom">
+      <th mat-header-cell *matHeaderCellDef mat-sort-header>Quarto</th>
+      <td mat-cell *matCellDef="let reservation">
+        <button mat-icon-button color="primary" (click)="openBedroomDialog(reservation.bedroom, 'list')">
+          <mat-icon>visibility</mat-icon>
+        </button>
+      </td>
+    </ng-container>
+
+    <ng-container matColumnDef="client">
+      <th mat-header-cell *matHeaderCellDef mat-sort-header>Cliente</th>
+      <td mat-cell *matCellDef="let reservation">
+        <button mat-icon-button color="primary" (click)="openClientDialog(reservation.client, 'list')">
+          <mat-icon>visibility</mat-icon>
+        </button>
+      </td>
+    </ng-container>
+
+    <ng-container matColumnDef="startDate">
+      <th mat-header-cell *matHeaderCellDef mat-sort-header>Data/Inicio</th>
+      <td mat-cell *matCellDef="let element">{{element.startDate | date:'yyyy-MM-dd'}}</td>
+    </ng-container>
+
+    <ng-container matColumnDef="endDate">
+      <th mat-header-cell *matHeaderCellDef mat-sort-header>Data/Fim</th>
+      <td mat-cell *matCellDef="let element">{{element.endDate | date:'yyyy-MM-dd'}}</td>
+    </ng-container>
+
+    <ng-container matColumnDef="petPhoto">
+      <th mat-header-cell *matHeaderCellDef>Pet Photo</th>
+      <td mat-cell *matCellDef="let element">
+        <button mat-icon-button color="primary" (click)="showImage(element.petPhoto)"><mat-icon>visibility</mat-icon></button>
+      </td>
+    </ng-container>
+
+    <ng-container matColumnDef="totalPrice">
+      <th mat-header-cell *matHeaderCellDef mat-sort-header>Total Price</th>
+      <td mat-cell *matCellDef="let element">{{element.totalPrice}}€</td>
+    </ng-container>
+
+    <ng-container matColumnDef="status">
+      <th mat-header-cell *matHeaderCellDef mat-sort-header>Status</th>
+      <td mat-cell *matCellDef="let element">{{element.status}}</td>
+    </ng-container>
+
+    <ng-container matColumnDef="extras">
+      <th mat-header-cell *matHeaderCellDef>Extras</th>
+      <td mat-cell *matCellDef="let reservation">
+        <button mat-icon-button color="primary" (click)="openExtraDialog(reservation.extras, 'list')"><mat-icon>visibility</mat-icon></button>
+      </td>
+    </ng-container>
+
+    <ng-container matColumnDef="packages">
+      <th mat-header-cell *matHeaderCellDef>Packages</th>
+      <td mat-cell *matCellDef="let reservation">
+        <button mat-icon-button color="primary" (click)="openSelectedPackagesDialog(reservation.selectedBedroomPackages, 'list')"><mat-icon>visibility</mat-icon></button>
+      </td>
+    </ng-container>
+
+    <ng-container matColumnDef="discounts">
+      <th mat-header-cell *matHeaderCellDef>Discounts</th>
+      <td mat-cell *matCellDef="let reservation">
+        <button mat-icon-button color="primary" (click)="openExtraDialog(reservation.discounts, 'list')"><mat-icon>visibility</mat-icon></button>
+      </td>
+    </ng-container>
+
+    <!-- Coluna Ação -->
+    <ng-container matColumnDef="Action">
+      <th mat-header-cell *matHeaderCellDef>Ação</th>
+      <td mat-cell *matCellDef="let reservation">
+        <!-- Icone para mudar de Pending para Confirmed -->
+        <button *ngIf="reservation.status === 'Pending'" mat-icon-button color="primary" (click)="markAsConfirmed(reservation._id)">
+          <mat-icon>done</mat-icon>
+        </button>
+        <!-- Icone para mudar de Confirmed para Paid -->
+        <button *ngIf="reservation.status === 'Confirmed'" mat-icon-button color="primary" (click)="markAsPaid(reservation._id)">
+          <mat-icon>attach_money</mat-icon>
+        </button>
+        <!-- Icone para mudar de Pending para Canceled -->
+        <button *ngIf="reservation.status === 'Pending'" mat-icon-button color="warn" (click)="markAsCanceled(reservation._id)">
+          <mat-icon>cancel</mat-icon>
+        </button>
+        <!-- Ícone de editar -->
+        <button *ngIf="reservation.status === 'Pending'" mat-icon-button color="primary" (click)="viewDetails(reservation)"><mat-icon>edit</mat-icon></button>
+        <button  mat-icon-button color="primary" (click)="view(reservation)"><mat-icon>visibility</mat-icon></button>
+      </td>
+    </ng-container>
+
+    <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+    <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+  </table>
+
+  <mat-paginator [pageSizeOptions]="[5, 10, 20]" showFirstLastButtons aria-label="Select page of hotels">
+  </mat-paginator>
+</div>

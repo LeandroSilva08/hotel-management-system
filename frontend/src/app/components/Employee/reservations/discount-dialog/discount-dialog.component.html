@@ -1,0 +1,39 @@
+<div class="mat-elevation-z8">
+    <ng-container *ngIf="dataSource.data.length > 0; else noDiscountsContent">
+      <table mat-table [dataSource]="dataSource" class="full-width-table">
+  
+        <ng-container matColumnDef="value">
+          <th mat-header-cell *matHeaderCellDef> Valor </th>
+          <td mat-cell *matCellDef="let element"> {{ element?.value }}€ </td>
+        </ng-container>
+  
+        <ng-container matColumnDef="Action">
+          <th mat-header-cell *matHeaderCellDef> Ação </th>
+          <td mat-cell *matCellDef="let element">
+            <mat-checkbox *ngIf="isModeDetail() || isModeCreate()"
+                          [(ngModel)]="selectedDiscounts[element?._id]"
+                          (change)="onCheckboxChange(element?._id, $event)">
+            </mat-checkbox>
+          </td>
+        </ng-container>
+  
+        <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+        <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+      </table>
+  
+      <!-- Paginador -->
+      <mat-paginator [pageSizeOptions]="[5, 10, 20]" showFirstLastButtons></mat-paginator>
+    </ng-container>
+  
+    <!-- Sem Descontos -->
+    <ng-template #noDiscountsContent>
+      <p *ngIf="isModeList">Não foi colocado um desconto</p>
+      <p *ngIf="!isModeList">Não existem descontos disponiveis</p>
+    </ng-template>
+  
+    <!-- Botão de Fechar -->
+    <div *ngIf="isModeDetail() || isModeCreate()" class="save-button">
+      <button mat-raised-button color="primary" (click)="closeDialog()">Fechar</button>
+    </div>
+  </div>
+  

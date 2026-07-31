@@ -1,0 +1,31 @@
+<div class="home-container">
+  <div class="content-wrapper">
+    <div class="chart-wrapper">
+      <div class="chart-container">
+        <canvas id="reservationsChart" class="small-chart"></canvas>
+      </div>
+    </div>
+
+    <div class="info-wrapper">
+      <div class="section" *ngIf="bedrooms.length > 0 && maxRentalBedroom">
+        <h3>Quarto mais rentável:</h3>
+        <p>Número: {{ maxRentalBedroom.number }}</p>
+        <p>Tamanho: {{ maxRentalBedroom.size }} m2</p>
+        <p>Preço: {{ maxRentalBedroom.pricePerNight }}€</p>
+        <p>Número de vezes escolhido: {{ maxRentalBedroom.rentalCount }}</p>
+      </div>
+
+      <div class="section" *ngIf="packages.length > 0 && maxRentalPackage">
+        <h3>Pacote mais rentável:</h3>
+        <p>Nome: {{ maxRentalPackage.name }}</p>
+        <p>Número de vezes usado: {{ maxRentalPackage.rentalCount }}</p>
+      </div>
+    </div>
+  </div>
+  
+  <div class="stats-section">
+    <h3>Estatísticas dos Últimos 7 Dias</h3>
+    <p>Número de Clientes Criados: {{ clientsLast7Days }}</p>
+    <p>Número de Empregados Criados: {{ employeesLast7Days }}</p>
+  </div>
+</div>

@@ -1,0 +1,28 @@
+<div class="p-8 mt-4">
+  <div class="shadow p-6">
+    <span class="app-title">Criar Feature</span>
+    <form [formGroup]="featureForm" (ngSubmit)="save()">
+      <div class="form-group mb-4">
+        <label for="hasHeating">A/C:</label>
+        <mat-form-field appearance="fill">
+          <mat-label>A/C</mat-label>
+          <mat-select formControlName="hasHeating">
+            <mat-option [value]="true">Sim</mat-option>
+            <mat-option [value]="false">Não</mat-option>
+          </mat-select>
+        </mat-form-field>
+      </div>
+      <div class="w-full flex flex-wrap">
+        <div class="w-full pr-4">
+          <mat-form-field class="w-full">
+            <mat-label>Features</mat-label>
+            <input matInput placeholder="features" formControlName="features" required />
+          </mat-form-field>
+        </div>
+      </div>
+      <div class="flex justify-center mt-4">
+        <button mat-raised-button color="primary" [disabled]="!featureForm.valid">Criar</button>
+      </div>
+    </form>
+  </div>
+</div>

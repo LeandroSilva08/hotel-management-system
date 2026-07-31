@@ -1,0 +1,25 @@
+<!-- home-c.component.html -->
+
+<div class="container">
+  <h2>Estatísticas do Cliente</h2>
+
+  <div class="stat-box">
+    <h3>Total de Reservas</h3>
+    <p>{{ totalReservations }}</p>
+  </div>
+
+  <div class="stat-box">
+    <h3>Total Gasto</h3>
+    <p>{{ totalSpent.toFixed(2) }}€</p>
+  </div>
+
+  <div class="stat-box">
+    <h3>Total Economizado</h3>
+    <p>{{ totalSaved.toFixed(2) }}€</p>
+  </div>
+
+  <!-- Botão para criar reserva -->
+  <div class="create-reservation">
+    <button routerLink="/client/reservation/create" class="btn-create">Criar Reserva</button>
+  </div>
+</div>

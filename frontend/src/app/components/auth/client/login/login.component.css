@@ -1,0 +1,77 @@
+/* login.component.css */
+.auth-container {
+  max-width: 400px;
+  margin: 50px auto;
+  padding: 20px;
+  border: 1px solid #ccc;
+  border-radius: 10px;
+  background-color: #fff9f0;
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+  text-align: center;
+}
+
+.auth-container h2 {
+  margin-bottom: 20px;
+  color: #ff6f61;
+}
+
+.auth-container form {
+  display: flex;
+  flex-direction: column;
+}
+
+.auth-container label {
+  margin-bottom: 5px;
+  font-weight: bold;
+}
+
+.auth-container input {
+  width: calc(100% - 16px);
+  padding: 8px;
+  margin-bottom: 20px;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+  box-sizing: border-box;
+}
+
+.auth-container button {
+  width: 100%;
+  background-color: #ff6f61;
+  color: white;
+  padding: 10px;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  font-size: 16px;
+  transition: background-color 0.3s;
+}
+
+.auth-container button:hover {
+  background-color: #e65b50;
+}
+
+.register-link {
+  margin-top: 15px;
+}
+
+.register-link a {
+  text-decoration: underline;
+  color: #e65b50;
+  cursor: pointer;
+}
+
+/* Responsividade */
+@media (max-width: 600px) {
+  .auth-container {
+    width: 90%;
+    padding: 10px;
+  }
+
+  .auth-container input {
+    width: calc(100% - 12px);
+  }
+
+  .auth-container button {
+    padding: 8px;
+  }
+}

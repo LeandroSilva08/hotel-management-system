@@ -1,0 +1,323 @@
+"Bedroom": {
+            "type": "object",
+            "properties": {
+                "number": {
+                    "type": "integer",
+                    "unique": true,
+                    "sequence": {
+                        "type": "string",
+                        "default": "bedroom_sequence"
+                    }
+                },
+                "type": {
+                    "type": "string",
+                    "required": [
+                        true,
+                        "Type is required."
+                    ],
+                    "enum": [
+                        "Standard",
+                        "Deluxe",
+                        "Premium",
+                        "Luxury"
+                    ]
+                },
+                "size": {
+                    "type": "number",
+                    "validate": {
+                        "function": "function (v) { return v > 0; }",
+                        "errorMessage": "Size should be a positive number."
+                    }
+                },
+                "pricePerNight": {
+                    "type": "number",
+                    "required": [
+                        true,
+                        "Price per night is required."
+                    ]
+                },
+                "active": {
+                    "type": "boolean",
+                    "default": true
+                },
+                "packages": {
+                    "type": "array",
+                    "items": {
+                        "type": "string",
+                        "format": "objectId",
+                        "ref": "Package"
+                    }
+                },
+                "features": {
+                    "type": "string",
+                    "format": "objectId",
+                    "ref": "RoomFeatures"
+                },
+                "rentalCount": {
+                    "type": "integer",
+                    "default": 0
+                }
+            },
+            "timestamps": true
+        },
+"Discount": {
+            "type": "object",
+            "properties": {
+                "codigoDesconto": {
+                    "type": "string",
+                    "required": true,
+                    "unique": true
+                },
+                "valorDesconto": {
+                    "type": "number",
+                    "required": true
+                },
+                "used": {
+                    "type": "boolean",
+                    "default": false
+                }
+            }
+        },
+
+"Extra": {
+            "type": "object",
+            "properties": {
+                "name": {
+                    "type": "string",
+                    "required": [
+                        true,
+                        "Extra name is required."
+                    ]
+                },
+                "description": {
+                    "type": "string"
+                },
+                "price": {
+                    "type": "number",
+                    "required": [
+                        true,
+                        "Extra price is required."
+                    ]
+                }
+            },
+            "timestamps": true
+        },
+        "Hotel": {
+            "type": "object",
+            "properties": {
+                "name": {
+                    "type": "string",
+                    "required": [
+                        true,
+                        "Hotel name is required."
+                    ]
+                },
+                "address": {
+                    "type": "object",
+                    "ref": "Address",
+                    "required": [
+                        true,
+                        "Address is required."
+                    ]
+                },
+                "bedrooms": {
+                    "type": "array",
+                    "items": {
+                        "type": "string",
+                        "format": "objectId",
+                        "ref": "Bedroom"
+                    }
+                },
+                "extras": {
+                    "type": "array",
+                    "items": {
+                        "type": "string",
+                        "format": "objectId",
+                        "ref": "Extra"
+                    }
+                }
+            },
+            "timestamps": true
+        },
+        "Package": {
+            "type": "object",
+            "properties": {
+                "name": {
+                    "type": "string",
+                    "required": [
+                        true,
+                        "Package name is required."
+                    ]
+                },
+                "description": {
+                    "type": "string"
+                },
+                "price": {
+                    "type": "number",
+                    "required": [
+                        true,
+                        "Package price is required."
+                    ]
+                },
+                "type": {
+                    "type": "string",
+                    "required": [
+                        true,
+                        "Package type is required."
+                    ],
+                    "enum": [
+                        "deluxe",
+                        "premium",
+                        "standard",
+                        "basic",
+                        "luxury"
+                    ]
+                },
+                "rentalCount": {
+                    "type": "integer",
+                    "default": 0
+                }
+            },
+            "timestamps": true
+        },
+        "Reservation": {
+            "type": "object",
+            "properties": {
+                "address": {
+                    "type": "object",
+                    "ref": "Address",
+                    "required": [
+                        true,
+                        "Address is required."
+                    ]
+                },
+                "hotel": {
+                    "type": "string",
+                    "format": "objectId",
+                    "ref": "Hotel",
+                    "required": true
+                },
+                "client": {
+                    "type": "string",
+                    "format": "objectId",
+                    "ref": "Client",
+                    "required": true
+                },
+                "bedroom": {
+                    "type": "string",
+                    "format": "objectId",
+                    "ref": "Bedroom",
+                    "required": true
+                },
+                "startDate": {
+                    "type": "string",
+                    "format": "date-time",
+                    "required": [
+                        true,
+                        "Start date is required."
+                    ]
+                },
+                "endDate": {
+                    "type": "string",
+                    "format": "date-time",
+                    "required": [
+                        true,
+                        "End date is required."
+                    ]
+                },
+                "petName": {
+                    "type": "string",
+                    "required": [
+                        true,
+                        "Pet name is required."
+                    ]
+                },
+                "petCategory": {
+                    "type": "string",
+                    "required": [
+                        true,
+                        "Pet category is required."
+                    ]
+                },
+                "petBreed": {
+                    "type": "string",
+                    "default": ""
+                },
+                "petPhoto": {
+                    "type": "string",
+                    "required": [
+                        true,
+                        "Pet Photo is required."
+                    ]
+                },
+                "vaccination": {
+                    "type": "string",
+                    "default": ""
+                },
+                "specialInstructions": {
+                    "type": "string",
+                    "default": ""
+                },
+                "pricePerDay": {
+                    "type": "number",
+                    "required": [
+                        true,
+                        "Price per day is required."
+                    ]
+                },
+                "extras": {
+                    "type": "array",
+                    "items": {
+                        "type": "string",
+                        "format": "objectId",
+                        "ref": "Extra"
+                    }
+                },
+                "totalPrice": {
+                    "type": "number"
+                },
+                "status": {
+                    "type": "string",
+                    "enum": [
+                        "Pending",
+                        "Confirmed",
+                        "Paid",
+                        "Canceled"
+                    ],
+                    "default": "Pending"
+                },
+                "selectedBedroomPackages": {
+                    "type": "array",
+                    "items": {
+                        "type": "string",
+                        "format": "objectId",
+                        "ref": "Package"
+                    }
+                },
+                "selectedHotelPackages": {
+                    "type": "array",
+                    "items": {
+                        "type": "string",
+                        "format": "objectId",
+                        "ref": "Package"
+                    }
+                }
+            },
+            "timestamps": true
+        },
+        "RoomFeatures": {
+            "type": "object",
+            "properties": {
+                "features": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    }
+                },
+                "bedroom": {
+                    "type": "string",
+                    "format": "objectId",
+                    "ref": "Bedroom"
+                }
+            }
+        },

@@ -1,0 +1,51 @@
+.profile-container {
+  max-width: 600px;
+  margin: 0 auto;
+  padding: 20px;
+  background-color: #ffffff;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.profile-container h2 {
+  margin-bottom: 20px;
+  color: #333333;
+}
+
+.profile-container form {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch; /* Garante que os itens ocupem toda a largura disponível */
+}
+
+.profile-container .form-group {
+  margin-bottom: 15px;
+}
+
+.profile-container label {
+  color: #666666;
+}
+
+.profile-container input,
+.profile-container select {
+  padding: 8px;
+  border: 1px solid #ccc;
+  border-radius: 3px;
+  font-size: 14px; /* Tamanho de fonte padrão */
+}
+
+.profile-container button.update-button {
+  padding: 10px 20px;
+  background-color: #1976d2;
+  color: white;
+  border: none;
+  border-radius: 3px;
+  cursor: pointer;
+  font-size: 14px; /* Tamanho de fonte padrão */
+  margin-top: 10px; /* Espaçamento superior entre o botão e os campos */
+}
+
+.profile-container button.update-button:hover {
+  background-color: #1565c0;
+}

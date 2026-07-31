@@ -1,0 +1,16 @@
+<!-- login.component.html -->
+<div class="auth-container">
+  <h2>Login</h2>
+  <form (ngSubmit)="login()">
+    <label>Email</label>
+    <input type="email" name="email" [(ngModel)]="email" placeholder="Email" required>
+
+    <label>Password</label>
+    <input type="password" name="password" [(ngModel)]="password" placeholder="Password" required>
+
+    <button type="submit">Login</button>
+  </form>
+  <div class="register-link">
+    <a routerLink="/register/client">Don't have an account? Register here</a>
+  </div>
+</div>

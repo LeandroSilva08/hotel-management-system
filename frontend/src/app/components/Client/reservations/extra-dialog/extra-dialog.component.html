@@ -1,0 +1,48 @@
+<div class="mat-elevation-z8">
+  <ng-container *ngIf="extras.length > 0; else noExtrasContent">
+    <table mat-table [dataSource]="dataSource" class="full-width-table">
+  
+      <!-- Nome Column -->
+      <ng-container matColumnDef="name">
+        <th mat-header-cell *matHeaderCellDef> Nome </th>
+        <td mat-cell *matCellDef="let element"> {{element.name}} </td>
+      </ng-container>
+  
+      <!-- Descrição Column -->
+      <ng-container matColumnDef="description">
+        <th mat-header-cell *matHeaderCellDef> Descrição </th>
+        <td mat-cell *matCellDef="let element"> {{element.description}} </td>
+      </ng-container>
+  
+      <!-- Preço Column -->
+      <ng-container matColumnDef="price">
+        <th mat-header-cell *matHeaderCellDef> Preço </th>
+        <td mat-cell *matCellDef="let element"> {{element.price}}€ </td>
+      </ng-container>
+
+      <ng-container matColumnDef="Action">
+        <th mat-header-cell *matHeaderCellDef> Ação </th>
+        <td mat-cell *matCellDef="let element">
+          <mat-checkbox *ngIf="isModeDetail() || isModeCreate()" [(ngModel)]="SelectedExtras[element._id]"></mat-checkbox>
+        </td>
+      </ng-container>
+  
+      <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+      <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+    </table>
+  
+    <mat-paginator [pageSizeOptions]="[5, 10, 20]"
+                   showFirstLastButtons
+                   aria-label="Select page of periodic elements">
+    </mat-paginator>
+  </ng-container>
+
+  <ng-template #noExtrasContent>
+    <p *ngIf="isModeList">Não foram escolhidos extras</p>
+    <p *ngIf="!isModeList">Não existem extras disponíveis no quarto</p>
+  </ng-template>
+    <div *ngIf="isModeDetail() || isModeCreate()" class="save-button">
+      <button mat-raised-button color="primary" (click)="closeDialog()">Fechar</button>
+    </div>
+  </div>
+  

@@ -1,0 +1,46 @@
+<mat-toolbar color="primary" class="full-width-toolbar">
+  <!-- Botão de Menu -->
+  <button *ngIf="showMenuButton && isLoggedIn()" mat-icon-button aria-label="Menu" (click)="toggleMenu()">
+    <mat-icon>menu</mat-icon>
+  </button>
+
+  <!-- Título do Aplicativo -->
+  <span class="app-title">Happy Animals</span>
+  <span class="spacer"></span>
+
+  <!-- Ícone de Perfil -->
+  <button mat-icon-button aria-label="Profile" class="profile-button" *ngIf="isLoggedIn()" (click)="navigateToProfile()">
+    <mat-icon>account_circle</mat-icon>
+  </button>
+
+  <!-- Botão de Log Out -->
+  <button mat-icon-button aria-label="Log Out" *ngIf="isLoggedIn()" (click)="logout()" class="logout-button">
+    <mat-icon>logout</mat-icon>
+  </button>
+
+<!-- Botão de Login -->
+<button mat-icon-button aria-label="Login" class="login-button" *ngIf="!isLoggedIn()" (click)="navigateToLogin()">
+  Login
+</button>
+
+<!-- Botão de Register -->
+<button mat-icon-button aria-label="Register" class="register-button" *ngIf="!isLoggedIn()" (click)="navigateToRegister()">
+  Register
+</button>
+
+</mat-toolbar>
+
+<mat-sidenav-container>
+  <mat-sidenav *ngIf="isLoggedIn()" #sidenav mode="side" [(opened)]="menuItemsVisible" class="sidenav">
+    <div *ngFor="let item of menuItems">
+      <button mat-button [routerLink]="item.route" [attr.aria-label]="item.label">
+        <mat-icon class="icon-spacing">{{ item.icon }}</mat-icon>
+        <span class="menu-label">{{ item.label }}</span>
+      </button>
+    </div>
+  </mat-sidenav>
+  <mat-sidenav-content class="main-content">
+    <!-- Seu conteúdo principal aqui -->
+    <ng-content></ng-content>
+  </mat-sidenav-content>
+</mat-sidenav-container>

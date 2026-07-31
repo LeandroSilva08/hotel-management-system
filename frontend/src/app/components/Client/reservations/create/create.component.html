@@ -1,0 +1,120 @@
+<div class="p-8 mt-4">
+  <div class="shadow p-6">
+    <span class="app-title">Criar Reserva</span>
+    <form [formGroup]="reservationForm" (ngSubmit)="save()">
+      <div class="form-row">
+        <mat-form-field class="w-full large-field">
+          <mat-label>Data de Início</mat-label>
+          <input type="date" matInput formControlName="startDate" required />
+          <mat-error *ngIf="reservationForm.get('startDate')?.hasError('required')">Data de início é obrigatória</mat-error>
+          <mat-error *ngIf="reservationForm.get('startDate')?.hasError('datePast')">A data não pode ser no passado</mat-error>
+        </mat-form-field>
+        <mat-form-field class="w-full large-field">
+          <mat-label>Data de Término</mat-label>
+          <input type="date" matInput formControlName="endDate" required />
+          <mat-error *ngIf="reservationForm.get('endDate')?.hasError('required')">Data de término é obrigatória</mat-error>
+          <mat-error *ngIf="reservationForm.get('endDate')?.hasError('dateRange')">A data de término deve ser maior do que a data de início</mat-error>
+          <mat-error *ngIf="reservationForm.get('endDate')?.hasError('datePast')">A data não pode ser no passado</mat-error>
+        </mat-form-field>
+      </div>
+      
+      <div class="form-row">
+        <mat-form-field class="w-full large-field">
+          <mat-label>Nome do Pet</mat-label>
+          <input type="text" matInput formControlName="petName" required />
+        </mat-form-field>
+        <mat-form-field class="w-full large-field">
+          <mat-label>Categoria do Pet</mat-label>
+          <input type="text" matInput formControlName="petCategory" required />
+        </mat-form-field>
+      </div>
+
+      <div class="form-row">
+        <mat-form-field class="w-full large-field">
+          <mat-label>Raça do Pet</mat-label>
+          <input type="text" matInput formControlName="petBreed" />
+        </mat-form-field>
+        <mat-form-field class="w-full large-field">
+          <mat-label>Instruções Especiais</mat-label>
+          <textarea matInput formControlName="specialInstructions"></textarea>
+        </mat-form-field>
+        
+        <mat-form-field class="w-full large-field" *ngIf="reservationForm.get('petBreed')?.value">
+          <mat-label>Pet Perigoso?</mat-label>
+          <mat-select formControlName="isDangerous">
+            <mat-option value="true">Sim</mat-option>
+            <mat-option value="false">Não</mat-option>
+          </mat-select>
+        </mat-form-field>
+        
+        <div class="w-full flex flex-wrap" *ngIf="reservationForm.get('isDangerous')?.value === 'true' && reservationForm.get('petBreed')?.value">
+          <ng-container *ngIf="!vaccinationImageFile?.name; else updateImageVaccination">
+            <label for="petPhoto">Vacinação<span class="required-field">*</span>:</label>
+            <input type="file" id="vaccinationImage" (change)="onFileChange($event, 'vaccinationImage')" required />
+          </ng-container>
+          <ng-template #updateImageVaccination>
+            <div>
+              <label for="vaccinationImage">Vacinação:</label>
+              <span>{{ vaccinationImageFile?.name }}</span>
+              <button type="button" (click)="changeVaccinationImage()">Mudar Foto</button>
+            </div>
+          </ng-template>
+        </div>
+        
+
+        <div class="w-full flex flex-wrap">
+          <ng-container *ngIf="!petPhotoFile?.name; else updateImagePet">
+            <label for="petPhoto">Foto do Pet<span class="required-field">*</span>:</label>
+            <input type="file" id="petPhoto" (change)="onFileChange($event, 'petPhoto')" required />
+          </ng-container>
+          
+          <ng-template #updateImagePet>
+            <div>
+              <label for="petPhoto">Foto do Pet:</label>
+              <span>{{ petPhotoFile?.name }}</span>
+              <button type="button" (click)="changePetImage()">Mudar Foto</button>
+            </div>
+          </ng-template>
+        </div>
+        
+        <div class="w-full flex flex-wrap">
+          <span class="form-field-description">(*) Campo obrigatório: Por favor, selecione uma foto do seu pet.</span>
+        </div>
+        
+        <div class="form-group">
+          <label>Hotel:</label>
+          <button type="button" mat-raised-button color="primary" (click)="openHotelDialog( 'create')">Escolher Hotel</button>
+        </div>
+
+        <div class="form-group" *ngIf="hotel && reservationForm.get('startDate')?.value && reservationForm.get('endDate')?.value">
+          <label>Quarto:</label>
+          <button type="button" mat-raised-button color="primary" (click)="openBedroomDialog( 'create')">Escolher Quarto</button>
+        </div>
+        
+        <div class="form-group" *ngIf="hotel">
+          <label>Extras:</label>
+          <button type="button" mat-raised-button color="primary" (click)="openExtraDialog( 'create')">Adicionar Extras</button>
+        </div>
+
+        <div class="form-group" *ngIf="bedroom">
+          <label>Pacotes:</label>
+          <button type="button" mat-raised-button color="primary" (click)="openSelectedPackagesDialog( 'create')">Adicionar Pacotes</button>
+        </div>
+
+        <div *ngIf="totalPrice !== undefined && totalPrice !== null" class="total-price-section">
+          <label for="petPhoto">Preço total:</label>
+          <span>{{ totalPrice }}€</span>
+        </div>
+
+        <div class="form-group" *ngIf="client">
+          <label>Discount:</label>
+          <button type="button" mat-raised-button color="primary" (click)="openDiscountDialog('create')">Escolher Discount</button>
+        </div>     
+  
+        <div class="flex justify-center mt-4">
+          <button mat-raised-button color="primary" [disabled]="!isFormComplete" (click)="closeDialog()">Criar</button>
+        </div>
+      </div>
+    </form>
+  </div>
+</div>

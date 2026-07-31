@@ -1,0 +1,80 @@
+/* Estilo para o container externo */
+.p-8 {
+    padding: 2rem; /* Espaçamento interno */
+    margin-top: 4rem; /* Margem superior */
+    display: flex;
+    justify-content: center;
+  }
+  
+  /* Estilo para o formulário */
+  .shadow {
+    box-shadow: 0px 0px 20px rgba(0, 0, 0, 0.1); /* Sombra suave */
+    border-radius: 10px; /* Cantos arredondados */
+    padding: 2rem; /* Espaçamento interno */
+    width: 100%; /* Largura total */
+    max-width: 600px; /* Largura máxima */
+    background-color: #fff; /* Fundo branco */
+    display: flex; /* Exibe como flex container */
+    flex-direction: column; /* Coluna principal */
+    align-items: center; /* Centraliza itens horizontalmente */
+  }
+  
+  /* Estilo para o título do formulário */
+  .shadow h4 {
+    font-size: 1.8rem; /* Tamanho da fonte */
+    margin-bottom: 1.5rem; /* Margem inferior */
+    color: rgb(38, 38, 160); /* Cor azul */
+  }
+  
+  /* Estilo para os campos de formulário */
+  .mat-form-field {
+    width: 100%; /* Largura total */
+    margin-bottom: 1.5rem; /* Margem inferior */
+  }
+  
+  /* Estilo para rótulos dos campos */
+  .mat-form-field label {
+    color: #555; /* Cor do texto */
+  }
+  
+  /* Estilo para os campos de entrada */
+/* Estilo para os campos de entrada */
+.mat-input-element {
+    font-size: 1rem; /* Tamanho da fonte */
+    padding: 0.8rem; /* Espaçamento interno */
+    border-radius: 5px; /* Cantos arredondados */
+    border: 1px solid #ccc; /* Borda cinza */
+    width: calc(100% - 2rem); /* Largura quase total, subtraindo o padding */
+    margin-right: 0.5rem; /* Margem direita */
+    margin-left: 0.5rem; /* Margem esquerda */
+  }
+  
+  /* Estilo para o botão de salvar */
+  .flex.justify-center {
+    display: flex;
+    justify-content: center;
+    margin-top: 2rem; /* Margem superior */
+  }
+  
+  /* Estilo para o botão de salvar */
+  button.mat-raised-button {
+    background-color: #007bff; /* Cor de fundo azul */
+    color: #fff; /* Cor do texto */
+    font-size: 1rem; /* Tamanho da fonte */
+    padding: 0.8rem 2rem; /* Espaçamento interno */
+    border-radius: 5px; /* Cantos arredondados */
+    transition: background-color 0.3s ease; /* Transição suave */
+  }
+  
+  /* Estilo para o botão de salvar ao passar o mouse */
+  button.mat-raised-button:hover {
+    background-color: #0056b3; /* Cor de fundo azul escuro */
+  }
+  
+  /* Estilo para o botão de salvar quando desabilitado */
+  button.mat-raised-button[disabled] {
+    background-color: #ccc; /* Cor de fundo cinza */
+    color: #666; /* Cor do texto */
+    cursor: not-allowed; /* Cursor indisponível */
+  }
+  

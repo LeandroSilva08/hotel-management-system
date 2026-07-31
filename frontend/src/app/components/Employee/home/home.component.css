@@ -1,0 +1,100 @@
+/* Estilos do Componente de Home */
+
+.home-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center; /* Centraliza horizontalmente */
+  justify-content: flex-start;
+  height: calc(100vh - 50px); /* Altura total menos a altura da barra de ferramentas */
+  padding-top: 50px; /* Espaçamento superior para evitar sobreposição com a barra de ferramentas */
+  padding-left: 250px; /* Largura do sidenav */
+  box-sizing: border-box; /* Calcula largura e altura incluindo padding e borda */
+  overflow-x: hidden; /* Evita o overflow horizontal */
+}
+
+.content-wrapper {
+  display: flex;
+  width: 100%; /* Ocupa toda a largura disponível */
+  justify-content: space-between; /* Espaça entre o gráfico e as seções */
+  margin-bottom: 20px; /* Espaçamento inferior */
+  max-width: 1200px; /* Largura máxima para evitar ultrapassar a tela */
+  padding: 0 20px; /* Espaçamento interno lateral */
+  box-sizing: border-box;
+}
+
+.chart-wrapper {
+  flex: 1; /* O gráfico ocupa a largura disponível */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-color: #ffffff; /* Cor de fundo do wrapper do gráfico */
+  border: 1px solid #ccc; /* Borda do wrapper do gráfico */
+  border-radius: 5px; /* Bordas arredondadas */
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1); /* Sombra suave */
+  margin-right: 20px; /* Espaço entre o gráfico e as seções */
+}
+
+.chart-container {
+  width: 100%;
+  max-width: 500px; /* Largura máxima do gráfico */
+  height: 300px; /* Altura desejada do gráfico */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.small-chart {
+  width: 100%;
+  height: 100%;
+}
+
+.info-wrapper {
+  display: flex;
+  flex-direction: column; /* Ajusta para coluna */
+  justify-content: flex-start; /* Alinha ao topo */
+  width: 40%; /* Largura para ocupar 40% do espaço */
+  max-width: 400px; /* Largura máxima dos elementos de informação */
+}
+
+.section {
+  width: 100%; /* Largura total dos elementos de informação */
+  margin-bottom: 20px; /* Espaçamento inferior entre as sections */
+  padding: 10px;
+  background-color: #ffffff; /* Cor de fundo das seções */
+  border: 1px solid #ccc; /* Borda das seções */
+  border-radius: 5px; /* Bordas arredondadas */
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1); /* Sombra suave */
+}
+
+.section h3 {
+  font-size: 18px;
+  margin-bottom: 10px;
+  color: #333333; /* Cor do título */
+}
+
+.section p {
+  margin: 5px 0;
+  color: #666666; /* Cor do texto */
+}
+
+.stats-section {
+  width: 90%; /* Largura ajustável para caber na tela */
+  max-width: 600px; /* Largura máxima das estatísticas */
+  padding: 10px;
+  background-color: #ffffff; /* Cor de fundo das seções */
+  border: 1px solid #ccc; /* Borda das seções */
+  border-radius: 5px; /* Bordas arredondadas */
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1); /* Sombra suave */
+  margin-top: 20px; /* Espaçamento superior */
+}
+
+.stats-section h3 {
+  font-size: 18px;
+  margin-bottom: 10px;
+  color: #333333; /* Cor do título */
+}
+
+.stats-section p {
+  margin: 5px 0;
+  color: #666666; /* Cor do texto */
+}

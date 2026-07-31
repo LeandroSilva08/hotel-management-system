@@ -1,0 +1,147 @@
+/* Estilo para o container externo */
+.p-8 {
+  padding: 0.3rem;
+  display: flex;
+  justify-content: center;
+  overflow-y: auto; /* Adiciona scroll vertical se necessário */
+  max-height: auto /* Define altura máxima, ajuste conforme necessário */
+}
+
+.app-title {
+  font-size: 30px;
+  color: #007bff;
+  padding-bottom: 0.6rem;
+}
+
+/* Estilo para o formulário */
+.shadow {
+  box-shadow: 0px 0px 10px rgba(0, 0, 0, 0.1);
+  border-radius: 10px;
+  padding: 1rem;
+  width: 100%;
+  max-width: 600px;
+  background-color: #fff;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin: 1rem; /* Ajuste conforme necessário */
+}
+
+/* Estilo para os campos de formulário */
+.mat-form-field {
+  width: 100%;
+  margin-bottom: 1rem; /* Ajuste conforme necessário */
+}
+
+/* Estilo específico para campos grandes */
+.large-field .mat-input-element {
+  font-size: 1rem;
+  padding: 0.8rem;
+  border-radius: 5px;
+  border: 1px solid #ccc;
+  width: 100%; /* Alterado para ocupar 100% da largura */
+}
+
+/* Estilo para rótulos dos campos */
+.mat-form-field label {
+  color: #555;
+}
+
+/* Estilo para os campos de entrada */
+.mat-input-element {
+  font-size: 1rem;
+  padding: 0.8rem;
+  border-radius: 5px;
+  border: 1px solid #ccc;
+  width: 100%; /* Alterado para ocupar 100% da largura */
+}
+
+/* Estilo para o botão de salvar */
+.flex.justify-center {
+  display: flex;
+  justify-content: center;
+  margin-top: 0.5rem;
+}
+
+/* Estilo para o botão de salvar */
+button.mat-raised-button {
+  background-color: #007bff;
+  color: #fff;
+  font-size: 1rem;
+  padding: 0.6rem 1.5rem;
+  border-radius: 5px;
+  transition: background-color 0.3s ease;
+}
+
+/* Estilo para o botão de salvar ao passar o mouse */
+button.mat-raised-button:hover {
+  background-color: #0056b3;
+}
+
+/* Estilo para o botão de salvar quando desabilitado */
+button.mat-raised-button[disabled] {
+  background-color: #ccc;
+  color: #666;
+  cursor: not-allowed;
+}
+
+/* Estilos para grupos de formulário */
+.form-group {
+  margin-bottom: 1.5rem; /* Ajuste conforme necessário */
+}
+
+/* Estilo para alinhar campos lado a lado */
+.form-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  width: 100%;
+  margin-top: 1rem; /* Ajuste a margem superior conforme necessário */
+}
+
+/* Estilo para garantir que os campos fiquem lado a lado e ocupem metade da largura */
+.form-row .mat-form-field {
+  width: calc(50% - 10px); /* Ajuste a largura conforme necessário */
+}
+
+/* Estilo para adicionar espaçamento entre os botões */
+.form-group button {
+  margin-right: 10px; /* Ajuste o espaçamento conforme necessário */
+}
+
+/* Estilo para o campo de envio de arquivos */
+.w-full.flex.flex-wrap {
+  margin-bottom: 1rem; /* Ajuste conforme necessário */
+  overflow: hidden; /* Esconde overflow horizontal */
+}
+
+/* Estilo para o label de envio de arquivos */
+.w-full.flex.flex-wrap label {
+  margin-bottom: 0.5rem; /* Ajuste conforme necessário */
+}
+
+/* Estilo para os inputs de envio de arquivos */
+.w-full.flex.flex-wrap input[type="file"] {
+  margin-bottom: 0.5rem; /* Ajuste conforme necessário */
+}
+
+/* Estilo para a descrição do campo obrigatório */
+.form-field-description {
+  color: #888;
+  font-size: 0.8rem;
+}
+
+/* Ajuste para a seção de preço total */
+.total-price-section {
+  margin-top: 1rem; /* Ajuste conforme necessário */
+  display: flex;
+  align-items: center;
+}
+
+.total-price-section label {
+  margin-right: 1rem; /* Ajuste conforme necessário */
+}
+
+.total-price-section span {
+  font-size: 1.2rem; /* Ajuste conforme necessário */
+}

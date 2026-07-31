@@ -1,0 +1,44 @@
+<div class="profile-container">
+  <h2>Quarto</h2>
+  
+  <div *ngIf="bedroom">
+    <form (ngSubmit)="updateBedroom()">
+      <div class="form-group">
+        <label for="type">Tipo:</label>
+        <input id="type" class="form-control" [(ngModel)]="updatedBedroom.type" name="type" required placeholder="{{ bedroom.type }}">
+      </div>
+      <div class="form-group">
+        <label for="size">Tamanho:</label>
+        <input id="size" class="form-control" [(ngModel)]="updatedBedroom.size" name="size" required placeholder="{{ bedroom.size }}">
+      </div>
+      <div class="form-group">
+        <label for="pricePerNight">Preço/Noite:</label>
+        <input id="pricePerNight" class="form-control" [(ngModel)]="updatedBedroom.pricePerNight" name="pricePerNight" required placeholder="{{ bedroom.pricePerNight }}">
+      </div>
+      <div class="form-group">
+        <label for="active">Estado:</label>
+        <select id="active" class="form-control" [(ngModel)]="updatedBedroom.active" [ngModelOptions]="{ standalone: true }" required>
+          <option [ngValue]="true">Ativo</option>
+          <option [ngValue]="false">Inativo</option>
+        </select>
+      </div>
+      
+      <!-- Seção de Extras -->
+      <div class="form-group">
+        <label>Packages:</label>
+        <button type="button" mat-icon-button color="primary" (click)="openPackageDialog(bedroom.packages, 'detail', bedroom._id)"><mat-icon>visibility</mat-icon></button>
+      </div>
+
+      <div class="form-group">
+        <label>Features:</label>
+        <button type="button" mat-icon-button color="primary" (click)="openFeatureDialog(bedroom.features, 'detail', bedroom._id)"><mat-icon>visibility</mat-icon></button>
+      </div>
+
+      <button type="submit" class="btn btn-primary update-button">Atualizar Quarto</button>
+    </form>
+  </div>
+
+  <div *ngIf="!bedroom">
+    <p>Carregando perfil...</p>
+  </div>
+</div>

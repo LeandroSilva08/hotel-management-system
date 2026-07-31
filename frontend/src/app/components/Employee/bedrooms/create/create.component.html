@@ -1,0 +1,51 @@
+<div class="p-8 mt-4">
+  <div class="shadow p-6">
+    <span class="app-title">Criar Quarto</span>
+    <form [formGroup]="bedroomForm" (ngSubmit)="save()">
+      <div class="w-full flex flex-wrap">
+        <mat-form-field class="w-full large-field">
+          <mat-label>Tamanho/m2</mat-label>
+          <input type="number" matInput placeholder="size im m2" formControlName="size" required />
+        </mat-form-field>
+      </div>
+      <div class="w-full flex flex-wrap">
+        <div class="w-full pr-4">
+          <mat-form-field class="w-full">
+            <mat-label>Preço</mat-label>
+            <input type="number" matInput placeholder="pricePerNight" formControlName="pricePerNight" required />
+          </mat-form-field>
+        </div>
+        <div class="w-full pl-4">
+          <mat-form-field class="w-full">
+            <mat-label>Tipo</mat-label>
+            <mat-select placeholder="type" formControlName="type" required>
+              <mat-option value="Deluxe">Deluxe</mat-option>
+              <mat-option value="Premium">Premium</mat-option>
+              <mat-option value="Standard">Standard</mat-option>
+              <mat-option value="Luxury">Luxury</mat-option>
+            </mat-select>
+          </mat-form-field>
+        </div>
+      </div> <!-- Fechamento da div flex flex-wrap -->
+      
+      <div class="form-group">
+        <label>Packages:</label>
+        <button type="button" mat-icon-button color="primary" (click)="openPackageDialog([], 'create', 'nada')"><mat-icon>add</mat-icon></button>
+      </div>
+      
+      <div class="form-group">
+        <label>Features:</label>
+        <button type="button" mat-icon-button color="primary" (click)="openFeatureDialog('create', 'nada')"><mat-icon>add</mat-icon></button>
+      </div>
+      
+      <div class="form-group">
+        <label>Hotel:</label>
+        <button type="button" mat-icon-button color="primary" (click)="openHotelDialog()"><mat-icon>add</mat-icon></button>
+      </div>
+      
+      <div class="flex justify-center mt-4">
+        <button mat-raised-button color="primary" [disabled]="!hotelId || bedroomForm.invalid">Criar</button>
+      </div>
+    </form>
+  </div>
+</div>

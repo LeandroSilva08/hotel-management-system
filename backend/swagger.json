@@ -1,0 +1,3382 @@
+{
+    "swagger": "2.0",
+    "info": {
+        "description": "API documentation for Animal Hotel Project",
+        "version": "1.0.0",
+        "title": "Donation API"
+    },
+    "tags": [
+        {
+            "name": "Auth",
+            "description": "API for Authorization"
+        },
+        {
+            "name": "Employee",
+            "description": "API for Employee"
+        },
+        {
+            "name": "Client",
+            "description": "API for Client"
+        },
+        {
+            "name": "Hotel",
+            "description": "API for Hotel"
+        },
+        {
+            "name": "Extra",
+            "description": "API for Extra"
+        },
+        {
+            "name": "Bedroom",
+            "description": "API for Bedroom"
+        },
+        {
+            "name": "Room Features",
+            "description": "API for Room Features"
+        },
+        {
+            "name": "Package",
+            "description": "API for Package"
+        },
+        {
+            "name": "Reservation",
+            "description": "API for Reservation"
+        },
+        {
+            "name": "Dashboard",
+            "description": " API for Dashboard"
+        },
+        {
+            "name": "Discount",
+            "description": " API for Discount"
+        }
+    ],
+    "paths": {
+        "/auth/login/employee": {
+            "post": {
+                "summary": "Log In Employee",
+                "tags": [
+                    "Auth"
+                ],
+                "description": "Log In Employee",
+                "parameters": [
+                    {
+                        "name": "Login Form",
+                        "in": "body",
+                        "schema": {
+                            "$ref": "#/definitions/LoginRequest"
+                        }
+                    }
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Login successful",
+                        "schema": {
+                            "type": "object",
+                            "properties": {
+                                "message": {
+                                    "type": "string"
+                                },
+                                "token": {
+                                    "type": "string"
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "description": "Unauthorized"
+                    },
+                    "400": {
+                        "description": "Bad request"
+                    }
+                }
+            }
+        },
+        "/auth/logout/employee": {
+            "get": {
+                "summary": "Log Out Employee",
+                "tags": [
+                    "Auth"
+                ],
+                "description": "Log Out Employee",
+                "responses": {
+                    "200": {
+                        "description": "Logout successful",
+                        "schema": {
+                            "type": "object",
+                            "properties": {
+                                "message": {
+                                    "type": "string"
+                                }
+                            }
+                        }
+                    },
+                    "500": {
+                        "description": "Server error"
+                    }
+                }
+            }
+        },
+        "/auth/register/employee": {
+            "post": {
+                "summary": "Register Employee",
+                "tags": [
+                    "Auth"
+                ],
+                "description": "Register Employee",
+                "parameters": [
+                    {
+                        "name": "Register Form",
+                        "in": "body",
+                        "schema": {
+                            "$ref": "#/definitions/RegisterRequest"
+                        }
+                    }
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "responses": {
+                    "201": {
+                        "description": "Employee registered successfully",
+                        "schema": {
+                            "type": "object",
+                            "properties": {
+                                "auth": {
+                                    "type": "boolean",
+                                    "example": true
+                                },
+                                "token": {
+                                    "type": "string",
+                                    "example": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOiI1ZmQ1YjU0MzIzNjRjYzYxZmNkMjQxYzAiLCJ1c2VyVHlwZSI6ImVtcGxveWVlIiwiaWF0IjoxNjA3NTQyOTIzLCJleHAiOjE2MDc1NDY1MjN9.jDcFJlQab0Fm2S5YpgbOg0_NOS2x-6V-XwR-xgE5vNk"
+                                },
+                                "userType": {
+                                    "type": "string",
+                                    "example": "employee"
+                                },
+                                "userId": {
+                                    "type": "string",
+                                    "example": "5fd5b5432364cc61fcd241c0"
+                                },
+                                "admin": {
+                                    "type": "boolean",
+                                    "example": true
+                                }
+                            }
+                        }
+                    },
+                    "400": {
+                        "description": "Bad request"
+                    },
+                    "500": {
+                        "description": "Server error"
+                    }
+                }
+            }
+        },
+        "/auth/register/employee/loggedIn": {
+            "post": {
+                "summary": "Register Employee While Admin",
+                "tags": [
+                    "Auth"
+                ],
+                "description": "Register Employee While Admin",
+                "parameters": [
+                    {
+                        "name": "Register Form",
+                        "in": "body",
+                        "schema": {
+                            "$ref": "#/definitions/RegisterRequest"
+                        }
+                    }
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "security": [
+                    {
+                        "CookieAuth": []
+                    }
+                ],
+                "responses": {
+                    "201": {
+                        "description": "Employee registered successfully",
+                        "schema": {
+                            "type": "object",
+                            "properties": {
+                                "auth": {
+                                    "type": "boolean",
+                                    "example": true
+                                },
+                                "userType": {
+                                    "type": "string",
+                                    "example": "employee"
+                                },
+                                "userId": {
+                                    "type": "string",
+                                    "example": "5fd5b5432364cc61fcd241c0"
+                                },
+                                "admin": {
+                                    "type": "boolean",
+                                    "example": true
+                                }
+                            }
+                        }
+                    },
+                    "400": {
+                        "description": "Bad request"
+                    },
+                    "403": {
+                        "description": "Admin access required"
+                    },
+                    "500": {
+                        "description": "Server error"
+                    },
+                    "401": {
+                        "description": "Unauthorized"
+                    }
+                }
+            }
+        },
+        "/auth/login/client": {
+            "post": {
+                "summary": "Log In Client",
+                "tags": [
+                    "Auth"
+                ],
+                "description": "Log In Client",
+                "parameters": [
+                    {
+                        "name": "Login Form",
+                        "in": "body",
+                        "schema": {
+                            "$ref": "#/definitions/LoginRequest"
+                        }
+                    }
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Login successful",
+                        "schema": {
+                            "type": "object",
+                            "properties": {
+                                "message": {
+                                    "type": "string"
+                                },
+                                "token": {
+                                    "type": "string"
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "description": "Unauthorized"
+                    },
+                    "400": {
+                        "description": "Bad request"
+                    }
+                }
+            }
+        },
+        "/auth/logout/client": {
+            "get": {
+                "summary": "Log Out Client",
+                "tags": [
+                    "Auth"
+                ],
+                "description": "Log Out Client",
+                "responses": {
+                    "200": {
+                        "description": "Logout successful",
+                        "schema": {
+                            "type": "object",
+                            "properties": {
+                                "message": {
+                                    "type": "string"
+                                }
+                            }
+                        }
+                    },
+                    "500": {
+                        "description": "Server error"
+                    }
+                }
+            }
+        },
+        "/auth/register/client": {
+            "post": {
+                "summary": "Register Client",
+                "tags": [
+                    "Auth"
+                ],
+                "description": "Register Client",
+                "parameters": [
+                    {
+                        "name": "Register Form",
+                        "in": "body",
+                        "schema": {
+                            "$ref": "#/definitions/RegisterClientRequest"
+                        }
+                    }
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "responses": {
+                    "201": {
+                        "description": "Client registered successfully",
+                        "schema": {
+                            "type": "object",
+                            "properties": {
+                                "auth": {
+                                    "type": "boolean",
+                                    "example": true
+                                },
+                                "token": {
+                                    "type": "string",
+                                    "example": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOiI1ZmQ1YjU0MzIzNjRjYzYxZmNkMjQxYzAiLCJ1c2VyVHlwZSI6ImVtcGxveWVlIiwiaWF0IjoxNjA3NTQyOTIzLCJleHAiOjE2MDc1NDY1MjN9.jDcFJlQab0Fm2S5YpgbOg0_NOS2x-6V-XwR-xgE5vNk"
+                                },
+                                "userType": {
+                                    "type": "string",
+                                    "example": "client"
+                                },
+                                "userId": {
+                                    "type": "string",
+                                    "example": "5fd5b5432364cc61fcd241c0"
+                                },
+                                "admin": {
+                                    "type": "boolean",
+                                    "example": true
+                                }
+                            }
+                        }
+                    },
+                    "400": {
+                        "description": "Bad request"
+                    },
+                    "500": {
+                        "description": "Server error"
+                    }
+                }
+            }
+        },
+        "/auth/register/client/staff": {
+            "post": {
+                "summary": "Register Client While Admin",
+                "tags": [
+                    "Auth"
+                ],
+                "description": "Register Client While Admin",
+                "parameters": [
+                    {
+                        "name": "Register Form",
+                        "in": "body",
+                        "schema": {
+                            "$ref": "#/definitions/RegisterClientRequest"
+                        }
+                    }
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "security": [
+                    {
+                        "CookieAuth": []
+                    }
+                ],
+                "responses": {
+                    "201": {
+                        "description": "Client registered successfully",
+                        "schema": {
+                            "type": "object",
+                            "properties": {
+                                "auth": {
+                                    "type": "boolean",
+                                    "example": true
+                                },
+                                "userType": {
+                                    "type": "string",
+                                    "example": "employee"
+                                },
+                                "userId": {
+                                    "type": "string",
+                                    "example": "5fd5b5432364cc61fcd241c0"
+                                },
+                                "admin": {
+                                    "type": "boolean",
+                                    "example": true
+                                }
+                            }
+                        }
+                    },
+                    "400": {
+                        "description": "Bad request"
+                    },
+                    "403": {
+                        "description": "Admin access required"
+                    },
+                    "500": {
+                        "description": "Server error"
+                    },
+                    "401": {
+                        "description": "Unauthorized"
+                    }
+                }
+            }
+        },
+        "/employees/": {
+            "get": {
+                "summary": "Get all Employees",
+                "tags": [
+                    "Employee"
+                ],
+                "description": "Retrieve a list of all employees",
+                "produces": [
+                    "application/json"
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Successful operation",
+                        "schema": {
+                            "$ref": "#/definitions/Employees"
+                        }
+                    }
+                },
+                "401": {
+                    "description": "Unauthorized access"
+                },
+                "500": {
+                    "description": "Server error"
+                }
+            }
+        },
+        "/employees/profile/{id}": {
+            "parameters": [
+                {
+                    "name": "id",
+                    "in": "path",
+                    "required": true,
+                    "description": "ID of employee that we want to find",
+                    "type": "string"
+                }
+            ],
+            "get": {
+                "summary": "Get specific Employee",
+                "tags": [
+                    "Employee"
+                ],
+                "description": "Retrieve a specific employee",
+                "produces": [
+                    "application/json"
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Successful operation",
+                        "schema": {
+                            "$ref": "#/definitions/Employee"
+                        }
+                    }
+                },
+                "401": {
+                    "description": "Unauthorized access"
+                },
+                "404": {
+                    "description": "Employee Not Found"
+                },
+                "500": {
+                    "description": "Server error"
+                }
+            },
+            "post": {
+                "summary": "Update employee with give ID",
+                "tags": [
+                    "Employee"
+                ],
+                "parameters": [
+                    {
+                        "name": "Employee",
+                        "in": "body",
+                        "description": "Employee with new values of properties",
+                        "schema": {
+                            "$ref": "#/definitions/Employee"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Successful operation",
+                        "schema": {
+                            "$ref": "#/definitions/Employee"
+                        }
+                    }
+                },
+                "401": {
+                    "description": "Unauthorized access"
+                },
+                "404": {
+                    "description": "Employee Not Found"
+                },
+                "500": {
+                    "description": "Server error"
+                }
+            }
+        },
+        "/employees/status/{id}": {
+            "parameters": [
+                {
+                    "name": "id",
+                    "in": "path",
+                    "required": true,
+                    "description": "ID of employee that we want to find",
+                    "type": "string"
+                }
+            ],
+            "post": {
+                "summary": "Update employee with give ID",
+                "tags": [
+                    "Employee"
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Successful operation",
+                        "schema": {
+                            "$ref": "#/definitions/Employee"
+                        }
+                    }
+                },
+                "401": {
+                    "description": "Unauthorized access"
+                },
+                "404": {
+                    "description": "Employee Not Found"
+                },
+                "500": {
+                    "description": "Server error"
+                }
+            }
+        },
+        "/clients/": {
+            "get": {
+                "summary": "Get all Clients",
+                "tags": [
+                    "Client"
+                ],
+                "description": "Retrieve a list of all clients",
+                "produces": [
+                    "application/json"
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Successful operation",
+                        "schema": {
+                            "$ref": "#/definitions/Clients"
+                        }
+                    }
+                },
+                "401": {
+                    "description": "Unauthorized access"
+                },
+                "500": {
+                    "description": "Server error"
+                }
+            }
+        },
+        "/clients/profile/{id}": {
+            "parameters": [
+                {
+                    "name": "id",
+                    "in": "path",
+                    "required": true,
+                    "description": "ID of client that we want to find",
+                    "type": "string"
+                }
+            ],
+            "get": {
+                "summary": "Get specific Client",
+                "tags": [
+                    "Client"
+                ],
+                "description": "Retrieve a specific client",
+                "produces": [
+                    "application/json"
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Successful operation",
+                        "schema": {
+                            "$ref": "#/definitions/Client"
+                        }
+                    }
+                },
+                "401": {
+                    "description": "Unauthorized access"
+                },
+                "404": {
+                    "description": "Client Not Found"
+                },
+                "500": {
+                    "description": "Server error"
+                }
+            },
+            "post": {
+                "summary": "Update client with give ID",
+                "tags": [
+                    "Client"
+                ],
+                "parameters": [
+                    {
+                        "name": "Client",
+                        "in": "body",
+                        "description": "Client with new values of properties",
+                        "schema": {
+                            "$ref": "#/definitions/Client"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Successful operation",
+                        "schema": {
+                            "$ref": "#/definitions/Client"
+                        }
+                    }
+                },
+                "401": {
+                    "description": "Unauthorized access"
+                },
+                "404": {
+                    "description": "Client Not Found"
+                },
+                "500": {
+                    "description": "Server error"
+                }
+            }
+        },
+        "/clients/status/{id}": {
+            "parameters": [
+                {
+                    "name": "id",
+                    "in": "path",
+                    "required": true,
+                    "description": "ID of client that we want to find",
+                    "type": "string"
+                }
+            ],
+            "post": {
+                "summary": "Update client with give ID",
+                "tags": [
+                    "Client"
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Successful operation",
+                        "schema": {
+                            "$ref": "#/definitions/Client"
+                        }
+                    }
+                },
+                "401": {
+                    "description": "Unauthorized access"
+                },
+                "404": {
+                    "description": "Client Not Found"
+                },
+                "500": {
+                    "description": "Server error"
+                }
+            }
+        },
+        "/clients/calculateStats/{id}": {
+            "parameters": [
+                {
+                    "name": "id",
+                    "in": "path",
+                    "required": true,
+                    "description": "ID of client that we want to find",
+                    "type": "string"
+                }
+            ],
+            "get": {
+                "summary": "Retrieve stats of client with give ID",
+                "tags": [
+                    "Client"
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Successful operation",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "totalReservations": {
+                                            "type": "integer",
+                                            "example": 5
+                                        },
+                                        "totalSpent": {
+                                            "type": "number",
+                                            "format": "double",
+                                            "example": 1200.75
+                                        },
+                                        "totalSaved": {
+                                            "type": "number",
+                                            "format": "double",
+                                            "example": 50.5
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "description": "Unauthorized access"
+                    },
+                    "404": {
+                        "description": "Client Not Found"
+                    },
+                    "500": {
+                        "description": "Server error"
+                    }
+                }
+            }
+        },
+        "/bedrooms/": {
+            "get": {
+                "summary": "Get all Bedrooms",
+                "tags": [
+                    "Bedroom"
+                ],
+                "description": "Retrieve a list of all bedrooms",
+                "produces": [
+                    "application/json"
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Successful operation",
+                        "schema": {
+                            "$ref": "#/definitions/Bedrooms"
+                        }
+                    }
+                },
+                "401": {
+                    "description": "Unauthorized access"
+                },
+                "500": {
+                    "description": "Server error"
+                }
+            }
+        },
+        "/bedrooms/{id}": {
+            "parameters": [
+                {
+                    "name": "id",
+                    "in": "path",
+                    "required": true,
+                    "description": "ID of bedroom that we want to find",
+                    "type": "string"
+                }
+            ],
+            "get": {
+                "summary": "Get specific Bedroom",
+                "tags": [
+                    "Bedroom"
+                ],
+                "description": "Retrieve a specific Bedroom",
+                "produces": [
+                    "application/json"
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Successful operation",
+                        "schema": {
+                            "$ref": "#/definitions/Bedroom"
+                        }
+                    }
+                },
+                "401": {
+                    "description": "Unauthorized access"
+                },
+                "404": {
+                    "description": "Bedroom Not Found"
+                },
+                "500": {
+                    "description": "Server error"
+                }
+            }
+        },
+        "/bedrooms/edit/{id}": {
+            "parameters": [
+                {
+                    "name": "id",
+                    "in": "path",
+                    "required": true,
+                    "description": "ID of bedroom that we want to find",
+                    "type": "string"
+                }
+            ],
+            "post": {
+                "summary": "Update client with give ID",
+                "tags": [
+                    "Bedroom"
+                ],
+                "parameters": [
+                    {
+                        "name": "Bedroom",
+                        "in": "body",
+                        "description": "Bedroom with new values of properties",
+                        "schema": {
+                            "$ref": "#/definitions/Bedroom"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Successful operation",
+                        "schema": {
+                            "$ref": "#/definitions/Bedroom"
+                        }
+                    }
+                },
+                "401": {
+                    "description": "Unauthorized access"
+                },
+                "404": {
+                    "description": "Bedroom Not Found"
+                },
+                "500": {
+                    "description": "Server error"
+                }
+            }
+        },
+        "/bedrooms/status/{id}": {
+            "parameters": [
+                {
+                    "name": "id",
+                    "in": "path",
+                    "required": true,
+                    "description": "ID of bedroom that we want to find",
+                    "type": "string"
+                }
+            ],
+            "post": {
+                "summary": "Update bedroom with give ID",
+                "tags": [
+                    "Bedroom"
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Successful operation",
+                        "schema": {
+                            "$ref": "#/definitions/Bedroom"
+                        }
+                    }
+                },
+                "401": {
+                    "description": "Unauthorized access"
+                },
+                "404": {
+                    "description": "Bedroom Not Found"
+                },
+                "500": {
+                    "description": "Server error"
+                }
+            }
+        },
+        "/bedrooms/{hotelId}/create": {
+            "parameters": [
+                {
+                    "name": "hotelId",
+                    "in": "path",
+                    "required": true,
+                    "description": "ID of hotel that we want to add the bedroom",
+                    "type": "string"
+                }
+            ],
+            "post": {
+                "summary": "Create bedroom",
+                "tags": [
+                    "Bedroom"
+                ],
+                "parameters": [
+                    {
+                        "name": "Bedroom",
+                        "in": "body",
+                        "description": "Bedroom with new values of properties",
+                        "schema": {
+                            "$ref": "#/definitions/Bedroom"
+                        }
+                    }
+                ],
+                "responses": {
+                    "201": {
+                        "description": "Bedroom created successfully",
+                        "schema": {
+                            "$ref": "#/definitions/Bedroom"
+                        }
+                    },
+                    "400": {
+                        "description": "Bad Request",
+                        "schema": {
+                            "type": "object",
+                            "properties": {
+                                "error": {
+                                    "type": "string"
+                                }
+                            },
+                            "example": {
+                                "error": "Invalid data"
+                            }
+                        }
+                    },
+                    "401": {
+                        "description": "Unauthorized access"
+                    },
+                    "404": {
+                        "description": "Hotel Not Found"
+                    },
+                    "500": {
+                        "description": "Server error"
+                    }
+                }
+            }
+        },
+        "/bedrooms/{id}/package/{packageId}/delete": {
+            "parameters": [
+                {
+                    "name": "id",
+                    "in": "path",
+                    "required": true,
+                    "description": "ID of the bedroom",
+                    "type": "string"
+                },
+                {
+                    "name": "packageId",
+                    "in": "path",
+                    "required": true,
+                    "description": "ID of the package to delete",
+                    "type": "string"
+                }
+            ],
+            "delete": {
+                "tags": [
+                    "Bedroom"
+                ],
+                "summary": "Remove Package From Bedroom",
+                "responses": {
+                    "200": {
+                        "description": "Package deleted successfully"
+                    },
+                    "401": {
+                        "description": "Unauthorized access"
+                    },
+                    "404": {
+                        "description": "Package or Bedroom not found"
+                    },
+                    "500": {
+                        "description": "Server error"
+                    }
+                }
+            }
+        },
+        "/bedrooms/{id}/feature/{featureId}/delete": {
+            "parameters": [
+                {
+                    "name": "id",
+                    "in": "path",
+                    "required": true,
+                    "description": "ID of the bedroom",
+                    "type": "string"
+                },
+                {
+                    "name": "packageId",
+                    "in": "path",
+                    "required": true,
+                    "description": "ID of the package to delete",
+                    "type": "string"
+                }
+            ],
+            "delete": {
+                "tags": [
+                    "Bedroom"
+                ],
+                "summary": "Remove Feature From Bedroom",
+                "responses": {
+                    "200": {
+                        "description": "Feature deleted successfully"
+                    },
+                    "401": {
+                        "description": "Unauthorized access"
+                    },
+                    "404": {
+                        "description": "Feature or Bedroom not found"
+                    },
+                    "500": {
+                        "description": "Server error"
+                    }
+                }
+            }
+        },
+        "/hotels/": {
+            "get": {
+                "summary": "Get all Hotels",
+                "tags": [
+                    "Hotel"
+                ],
+                "description": "Retrieve a list of all hotels",
+                "produces": [
+                    "application/json"
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Successful operation",
+                        "schema": {
+                            "$ref": "#/definitions/Hotels"
+                        }
+                    }
+                },
+                "401": {
+                    "description": "Unauthorized access"
+                },
+                "500": {
+                    "description": "Server error"
+                }
+            }
+        },
+        "/hotels/{id}": {
+            "parameters": [
+                {
+                    "name": "id",
+                    "in": "path",
+                    "required": true,
+                    "description": "ID of hotel that we want to find",
+                    "type": "string"
+                }
+            ],
+            "get": {
+                "summary": "Get specific Hotel",
+                "tags": [
+                    "Hotel"
+                ],
+                "description": "Retrieve a specific Hotel",
+                "produces": [
+                    "application/json"
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Successful operation",
+                        "schema": {
+                            "$ref": "#/definitions/Hotel"
+                        }
+                    }
+                },
+                "401": {
+                    "description": "Unauthorized access"
+                },
+                "404": {
+                    "description": "Hotel Not Found"
+                },
+                "500": {
+                    "description": "Server error"
+                }
+            },
+            "put": {
+                "summary": "Update hotel with give ID",
+                "tags": [
+                    "Hotel"
+                ],
+                "parameters": [
+                    {
+                        "name": "hotel",
+                        "in": "body",
+                        "description": "Hotel with new values of properties",
+                        "schema": {
+                            "$ref": "#/definitions/Hotel"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Hotel is updated",
+                        "schema": {
+                            "$ref": "#/definitions/Hotel"
+                        }
+                    },
+                    "400": {
+                        "description": "Some Bedrooms/Extras do not exist"
+                    },
+                    "401": {
+                        "description": "Unauthorized access"
+                    },
+                    "404": {
+                        "description": "Hotel not found"
+                    },
+                    "500": {
+                        "description": "Server error"
+                    }
+                }
+            }
+        },
+        "/hotels/create": {
+            "post": {
+                "summary": "Create hotel",
+                "tags": [
+                    "Hotel"
+                ],
+                "parameters": [
+                    {
+                        "name": "Hotel",
+                        "in": "body",
+                        "description": "Hotel with new values of properties",
+                        "schema": {
+                            "$ref": "#/definitions/Hotel"
+                        }
+                    }
+                ],
+                "responses": {
+                    "201": {
+                        "description": "Hotel created successfully",
+                        "schema": {
+                            "$ref": "#/definitions/Hotel"
+                        }
+                    },
+                    "401": {
+                        "description": "Unauthorized access"
+                    },
+                    "403": {
+                        "description": "Admin access required"
+                    },
+                    "500": {
+                        "description": "Server error"
+                    }
+                }
+            }
+        },
+        "/hotels/{:id}/deleteExtra/{:extraid}": {
+            "parameters": [
+                {
+                    "name": "id",
+                    "in": "path",
+                    "required": true,
+                    "description": "ID of the hotel",
+                    "type": "string"
+                },
+                {
+                    "name": "extraid",
+                    "in": "path",
+                    "required": true,
+                    "description": "ID of the extra to delete",
+                    "type": "string"
+                }
+            ],
+            "delete": {
+                "tags": [
+                    "Hotel"
+                ],
+                "summary": "Remove Extra From Hotel",
+                "responses": {
+                    "200": {
+                        "description": "Extra deleted successfully"
+                    },
+                    "401": {
+                        "description": "Unauthorized access"
+                    },
+                    "404": {
+                        "description": "Extra or Hotel not found"
+                    },
+                    "500": {
+                        "description": "Server error"
+                    }
+                }
+            }
+        },
+        "/extras/": {
+            "get": {
+                "summary": "Get all Extras",
+                "tags": [
+                    "Extra"
+                ],
+                "description": "Retrieve a list of all extras",
+                "produces": [
+                    "application/json"
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Successful operation",
+                        "schema": {
+                            "$ref": "#/definitions/Extras"
+                        }
+                    }
+                },
+                "401": {
+                    "description": "Unauthorized access"
+                },
+                "500": {
+                    "description": "Server error"
+                }
+            }
+        },
+        "/extras/{id}": {
+            "parameters": [
+                {
+                    "name": "id",
+                    "in": "path",
+                    "required": true,
+                    "description": "ID of extra that we want to find",
+                    "type": "string"
+                }
+            ],
+            "get": {
+                "summary": "Get specific Extra",
+                "tags": [
+                    "Extra"
+                ],
+                "description": "Retrieve a specific Extra",
+                "produces": [
+                    "application/json"
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Successful operation",
+                        "schema": {
+                            "$ref": "#/definitions/Extra"
+                        }
+                    }
+                },
+                "401": {
+                    "description": "Unauthorized access"
+                },
+                "404": {
+                    "description": "Extra Not Found"
+                },
+                "500": {
+                    "description": "Server error"
+                }
+            }
+        },
+        "/extras/create": {
+            "post": {
+                "summary": "Create extra",
+                "tags": [
+                    "Extra"
+                ],
+                "parameters": [
+                    {
+                        "name": "Extra",
+                        "in": "body",
+                        "description": "Extra with new values of properties",
+                        "schema": {
+                            "$ref": "#/definitions/Extra"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Extra created successfully",
+                        "schema": {
+                            "$ref": "#/definitions/Extra"
+                        }
+                    },
+                    "401": {
+                        "description": "Unauthorized access"
+                    },
+                    "400": {
+                        "description": "Server error"
+                    }
+                }
+            }
+        },
+        "/extras/edit/{id}": {
+            "parameters": [
+                {
+                    "name": "id",
+                    "in": "path",
+                    "required": true,
+                    "description": "ID of extra that we want to find",
+                    "type": "string"
+                }
+            ],
+            "put": {
+                "summary": "Update extra with give ID",
+                "tags": [
+                    "Extra"
+                ],
+                "parameters": [
+                    {
+                        "name": "extra",
+                        "in": "body",
+                        "description": "Extra with new values of properties",
+                        "schema": {
+                            "$ref": "#/definitions/Extra"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Extra is updated",
+                        "schema": {
+                            "$ref": "#/definitions/Extra"
+                        }
+                    },
+                    "401": {
+                        "description": "Unauthorized access"
+                    },
+                    "404": {
+                        "description": "Hotel not found"
+                    },
+                    "400": {
+                        "description": "Server error"
+                    }
+                }
+            }
+        },
+        "/roomFeatures": {
+            "get": {
+                "summary": "Get all RoomFeatures",
+                "tags": [
+                    "Room Features"
+                ],
+                "description": "Retrieve a list of all room features",
+                "produces": [
+                    "application/json"
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Successful operation",
+                        "schema": {
+                            "$ref": "#/definitions/RoomFeatures"
+                        }
+                    }
+                },
+                "401": {
+                    "description": "Unauthorized access"
+                },
+                "500": {
+                    "description": "Server error"
+                }
+            }
+        },
+        "/roomFeatures/{id}": {
+            "parameters": [
+                {
+                    "name": "id",
+                    "in": "path",
+                    "required": true,
+                    "description": "ID of room feature that we want to find",
+                    "type": "string"
+                }
+            ],
+            "get": {
+                "summary": "Get specific Rooom Feature",
+                "tags": [
+                    "Room Features"
+                ],
+                "description": "Retrieve a specific Room Feature",
+                "produces": [
+                    "application/json"
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Successful operation",
+                        "schema": {
+                            "$ref": "#/definitions/RoomFeature"
+                        }
+                    }
+                },
+                "401": {
+                    "description": "Unauthorized access"
+                },
+                "404": {
+                    "description": "Room Feature Not Found"
+                },
+                "500": {
+                    "description": "Server error"
+                }
+            }
+        },
+        "/roomFeatures/create": {
+            "post": {
+                "summary": "Create Room Feature",
+                "tags": [
+                    "Room Features"
+                ],
+                "parameters": [
+                    {
+                        "name": "Room Feature",
+                        "in": "body",
+                        "description": "Room Feature with new values of properties",
+                        "schema": {
+                            "$ref": "#/definitions/RoomFeature"
+                        }
+                    }
+                ],
+                "responses": {
+                    "201": {
+                        "description": "Room Feature created successfully",
+                        "schema": {
+                            "$ref": "#/definitions/RoomFeature"
+                        }
+                    },
+                    "401": {
+                        "description": "Unauthorized access"
+                    },
+                    "400": {
+                        "description": "Server error"
+                    }
+                }
+            }
+        },
+        "/roomFeatures/edit/{id}": {
+            "parameters": [
+                {
+                    "name": "id",
+                    "in": "path",
+                    "required": true,
+                    "description": "ID of room feature that we want to find",
+                    "type": "string"
+                }
+            ],
+            "put": {
+                "summary": "Update room feature with give ID",
+                "tags": [
+                    "Room Features"
+                ],
+                "parameters": [
+                    {
+                        "name": "room feature",
+                        "in": "body",
+                        "description": "Room Feature with new values of properties",
+                        "schema": {
+                            "$ref": "#/definitions/RoomFeature"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Room Feature is updated",
+                        "schema": {
+                            "$ref": "#/definitions/RoomFeature"
+                        }
+                    },
+                    "401": {
+                        "description": "Unauthorized access"
+                    },
+                    "404": {
+                        "description": "Room Feature not found"
+                    },
+                    "400": {
+                        "description": "Server error"
+                    }
+                }
+            }
+        },
+        "/packages": {
+            "get": {
+                "summary": "Get all Packages",
+                "tags": [
+                    "Package"
+                ],
+                "description": "Retrieve a list of all room packages",
+                "produces": [
+                    "application/json"
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Successful operation",
+                        "schema": {
+                            "$ref": "#/definitions/Packages"
+                        }
+                    }
+                },
+                "401": {
+                    "description": "Unauthorized access"
+                },
+                "500": {
+                    "description": "Server error"
+                }
+            }
+        },
+        "/packages/{id}": {
+            "parameters": [
+                {
+                    "name": "id",
+                    "in": "path",
+                    "required": true,
+                    "description": "ID of package that we want to find",
+                    "type": "string"
+                }
+            ],
+            "get": {
+                "summary": "Get specific Package",
+                "tags": [
+                    "Package"
+                ],
+                "description": "Retrieve a specific Package",
+                "produces": [
+                    "application/json"
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Successful operation",
+                        "schema": {
+                            "$ref": "#/definitions/Package"
+                        }
+                    }
+                },
+                "401": {
+                    "description": "Unauthorized access"
+                },
+                "404": {
+                    "description": "Package Not Found"
+                },
+                "500": {
+                    "description": "Server error"
+                }
+            }
+        },
+        "/packages/create": {
+            "post": {
+                "summary": "Create Package",
+                "tags": [
+                    "Package"
+                ],
+                "parameters": [
+                    {
+                        "name": "Package",
+                        "in": "body",
+                        "description": "Package with new values of properties",
+                        "schema": {
+                            "$ref": "#/definitions/Package"
+                        }
+                    }
+                ],
+                "responses": {
+                    "201": {
+                        "description": "Package created successfully",
+                        "schema": {
+                            "$ref": "#/definitions/Package"
+                        }
+                    },
+                    "401": {
+                        "description": "Unauthorized access"
+                    },
+                    "400": {
+                        "description": "Server error"
+                    }
+                }
+            }
+        },
+        "/packages/edit/{id}": {
+            "parameters": [
+                {
+                    "name": "id",
+                    "in": "path",
+                    "required": true,
+                    "description": "ID of package that we want to find",
+                    "type": "string"
+                }
+            ],
+            "put": {
+                "summary": "Update package with give ID",
+                "tags": [
+                    "Package"
+                ],
+                "parameters": [
+                    {
+                        "name": "package",
+                        "in": "body",
+                        "description": "Package with new values of properties",
+                        "schema": {
+                            "$ref": "#/definitions/Package"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Package is updated",
+                        "schema": {
+                            "$ref": "#/definitions/Package"
+                        }
+                    },
+                    "401": {
+                        "description": "Unauthorized access"
+                    },
+                    "404": {
+                        "description": "Package not found"
+                    },
+                    "400": {
+                        "description": "Server error"
+                    }
+                }
+            }
+        },
+        "/dashboard": {
+            "get": {
+                "summary": "Get all information to make dashboard",
+                "tags": [
+                    "Dashboard"
+                ],
+                "description": "Retrieve all information of all databases",
+                "produces": [
+                    "application/json"
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Successful operation",
+                        "schema": {
+                            "type": "object",
+                            "properties": {
+                                "title": {
+                                    "type": "string",
+                                    "example": "Dashboard"
+                                },
+                                "reservations": {
+                                    "type": "array",
+                                    "items": {
+                                        "$ref": "#/definitions/Reservation"
+                                    }
+                                },
+                                "clients": {
+                                    "type": "array",
+                                    "items": {
+                                        "$ref": "#/definitions/Client"
+                                    }
+                                },
+                                "bedrooms": {
+                                    "type": "array",
+                                    "items": {
+                                        "$ref": "#/definitions/Bedroom"
+                                    }
+                                },
+                                "packages": {
+                                    "type": "array",
+                                    "items": {
+                                        "$ref": "#/definitions/Package"
+                                    }
+                                },
+                                "extras": {
+                                    "type": "array",
+                                    "items": {
+                                        "$ref": "#/definitions/Extra"
+                                    }
+                                },
+                                "roomFeatures": {
+                                    "type": "array",
+                                    "items": {
+                                        "$ref": "#/definitions/RoomFeatures"
+                                    }
+                                },
+                                "hotel": {
+                                    "$ref": "#/definitions/Hotel"
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "description": "Unauthorized access"
+                    },
+                    "500": {
+                        "description": "Server error"
+                    }
+                }
+            }
+        },
+        "/discounts/{id}": {
+            "parameters": [
+                {
+                    "name": "id",
+                    "in": "path",
+                    "required": true,
+                    "description": "ID of discount that we want to find",
+                    "type": "string"
+                }
+            ],
+            "get": {
+                "summary": "Get specific Discount",
+                "tags": [
+                    "Discount"
+                ],
+                "description": "Retrieve a specific Discount",
+                "produces": [
+                    "application/json"
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Successful operation",
+                        "schema": {
+                            "$ref": "#/definitions/Discount"
+                        }
+                    }
+                },
+                "401": {
+                    "description": "Unauthorized access"
+                },
+                "404": {
+                    "description": "Discount Not Found"
+                },
+                "500": {
+                    "description": "Server error"
+                }
+            }
+        },
+        "/discounts/{id}/markAsUsed": {
+            "parameters": [
+                {
+                    "name": "id",
+                    "in": "path",
+                    "required": true,
+                    "description": "ID of discount that we want to mark used",
+                    "type": "string"
+                }
+            ],
+            "post": {
+                "summary": "Mark as used a specific Discount",
+                "tags": [
+                    "Discount"
+                ],
+                "description": "Mark as used a specific Discount",
+                "produces": [
+                    "application/json"
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Successful operation",
+                        "schema": {
+                            "$ref": "#/definitions/Discount"
+                        }
+                    }
+                },
+                "401": {
+                    "description": "Unauthorized access"
+                },
+                "404": {
+                    "description": "Discount Not Found"
+                },
+                "500": {
+                    "description": "Server error"
+                }
+            }
+        },
+        "/discounts/discounts/{clientId}": {
+            "parameters": [
+                {
+                    "name": "clientId",
+                    "in": "path",
+                    "required": true,
+                    "description": "ID of client that we want to find",
+                    "type": "string"
+                }
+            ],
+            "get": {
+                "summary": "Get all discounts of a specific client not used",
+                "tags": [
+                    "Discount"
+                ],
+                "description": "Get all discounts of a specific client not used",
+                "produces": [
+                    "application/json"
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Successful operation",
+                        "schema": {
+                            "$ref": "#/definitions/Discounts"
+                        }
+                    }
+                },
+                "401": {
+                    "description": "Unauthorized access"
+                },
+                "404": {
+                    "description": "Client Not Found"
+                },
+                "500": {
+                    "description": "Server error"
+                }
+            }
+        },
+        "/reservations": {
+            "get": {
+                "summary": "Get all Reservations",
+                "tags": [
+                    "Reservation"
+                ],
+                "description": "Retrieve a list of all reservations",
+                "produces": [
+                    "application/json"
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Successful operation",
+                        "schema": {
+                            "$ref": "#/definitions/Reservations"
+                        }
+                    }
+                },
+                "401": {
+                    "description": "Unauthorized access"
+                },
+                "500": {
+                    "description": "Server error"
+                }
+            }
+        },
+        "/reservations/perClient/{id}": {
+            "parameters": [
+                {
+                    "name": "id",
+                    "in": "path",
+                    "required": true,
+                    "description": "ID of client that we want to find",
+                    "type": "string"
+                }
+            ],
+            "get": {
+                "summary": "Get all Reservations for a specific client",
+                "tags": [
+                    "Reservation"
+                ],
+                "description": "Retrieve a list of all reservations for a specific client",
+                "produces": [
+                    "application/json"
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Successful operation",
+                        "schema": {
+                            "$ref": "#/definitions/Reservations"
+                        }
+                    }
+                },
+                "401": {
+                    "description": "Unauthorized access"
+                },
+                "400": {
+                    "description": "Client Not Found"
+                },
+                "500": {
+                    "description": "Server error"
+                }
+            }
+        },
+        "/reservations/{id}": {
+            "parameters": [
+                {
+                    "name": "id",
+                    "in": "path",
+                    "required": true,
+                    "description": "ID of reservation that we want to find",
+                    "type": "string"
+                }
+            ],
+            "get": {
+                "summary": "Get a specific Reservation",
+                "tags": [
+                    "Reservation"
+                ],
+                "description": "Retrieve a specific reservation",
+                "produces": [
+                    "application/json"
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Successful operation",
+                        "schema": {
+                            "$ref": "#/definitions/Reservation"
+                        }
+                    }
+                },
+                "401": {
+                    "description": "Unauthorized access"
+                },
+                "400": {
+                    "description": "Reservation Not Found"
+                },
+                "500": {
+                    "description": "Server error"
+                }
+            }
+        },
+        "/reservations/{id}SimpleReservation": {
+            "parameters": [
+                {
+                    "name": "id",
+                    "in": "path",
+                    "required": true,
+                    "description": "ID of reservation that we want to find",
+                    "type": "string"
+                }
+            ],
+            "get": {
+                "summary": "Get a specific Reservation without population(raw)",
+                "tags": [
+                    "Reservation"
+                ],
+                "description": "Retrieve a specific reservation without population(raw)",
+                "produces": [
+                    "application/json"
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Successful operation",
+                        "schema": {
+                            "$ref": "#/definitions/Reservation"
+                        }
+                    }
+                },
+                "401": {
+                    "description": "Unauthorized access"
+                },
+                "400": {
+                    "description": "Reservation Not Found"
+                },
+                "500": {
+                    "description": "Server error"
+                }
+            }
+        },
+        "/reservations/{id}/confirm": {
+            "parameters": [
+                {
+                    "name": "id",
+                    "in": "path",
+                    "required": true,
+                    "description": "ID of reservation that we want to find",
+                    "type": "string"
+                }
+            ],
+            "put": {
+                "summary": "Confirm a reservation",
+                "tags": [
+                    "Reservation"
+                ],
+                "description": "Confirm a reservation",
+                "produces": [
+                    "application/json"
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Reservation confirmed successfully",
+                        "schema": {
+                            "$ref": "#/definitions/Reservation"
+                        }
+                    }
+                },
+                "401": {
+                    "description": "Unauthorized access"
+                },
+                "400": {
+                    "description": "Reservation Is Not in a Pending Status"
+                },
+                "500": {
+                    "description": "Server error"
+                }
+            }
+        },
+        "/reservations/{id}/cancel": {
+            "parameters": [
+                {
+                    "name": "id",
+                    "in": "path",
+                    "required": true,
+                    "description": "ID of reservation that we want to find",
+                    "type": "string"
+                }
+            ],
+            "put": {
+                "summary": "Cancel a reservation",
+                "tags": [
+                    "Reservation"
+                ],
+                "description": "Cancel a reservation",
+                "produces": [
+                    "application/json"
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Reservation canceled successfully",
+                        "schema": {
+                            "$ref": "#/definitions/Reservation"
+                        }
+                    }
+                },
+                "401": {
+                    "description": "Unauthorized access"
+                },
+                "400": {
+                    "description": "Reservation Is Not in a Pending Status"
+                },
+                "500": {
+                    "description": "Server error"
+                }
+            }
+        },
+        "/reservations/{id}/markAsPaid": {
+            "parameters": [
+                {
+                    "name": "id",
+                    "in": "path",
+                    "required": true,
+                    "description": "ID of reservation that we want to find",
+                    "type": "string"
+                }
+            ],
+            "put": {
+                "summary": "Mark Paid a reservation",
+                "tags": [
+                    "Reservation"
+                ],
+                "description": "Mark Paid a reservation",
+                "produces": [
+                    "application/json"
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Reservation marked as paid successfully",
+                        "schema": {
+                            "$ref": "#/definitions/Reservation"
+                        }
+                    }
+                },
+                "401": {
+                    "description": "Unauthorized access"
+                },
+                "400": {
+                    "description": "Reservation is not in a confirmed state"
+                },
+                "500": {
+                    "description": "Server error"
+                }
+            }
+        },
+        "/reservations/checkAvailableBedrooms/{id}": {
+            "parameters": [
+                {
+                    "name": "id",
+                    "in": "path",
+                    "required": true,
+                    "description": "ID of hotel that we want to find",
+                    "type": "string"
+                }
+            ],
+            "post": {
+                "summary": "Check Available Bedrooms",
+                "tags": [
+                    "Reservation"
+                ],
+                "description": "Check Available Bedrooms",
+                "produces": [
+                    "application/json"
+                ],
+                "parameters": [
+                    {
+                        "name": "Date Interval",
+                        "in": "body",
+                        "description": "Object containing startDate and endDate",
+                        "schema": {
+                            "type": "object",
+                            "properties": {
+                                "startDate": {
+                                    "type": "string",
+                                    "format": "date",
+                                    "description": "Start date of the interval"
+                                },
+                                "endDate": {
+                                    "type": "string",
+                                    "format": "date",
+                                    "description": "End date of the interval"
+                                }
+                            },
+                            "required": [
+                                "startDate",
+                                "endDate"
+                            ]
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "type": "array"
+                    }
+                },
+                "401": {
+                    "description": "Unauthorized access"
+                },
+                "404": {
+                    "description": "Hotel Not Found"
+                },
+                "500": {
+                    "description": "Server error"
+                }
+            }
+        },
+        "/reservations/checkAvailableBedroomsExcludingReservation/{id}/{reservationId}": {
+            "parameters": [
+                {
+                    "name": "id",
+                    "in": "path",
+                    "required": true,
+                    "description": "ID of hotel that we want to find",
+                    "type": "string"
+                },
+                {
+                    "name": "reservationId",
+                    "in": "path",
+                    "required": true,
+                    "description": "ID of reservation that we want to find",
+                    "type": "string"
+                }
+            ],
+            "post": {
+                "summary": "Check Available Bedrooms Excluding 1 specific reservation",
+                "tags": [
+                    "Reservation"
+                ],
+                "description": "Check Available Bedrooms Excluding 1 specific reservation",
+                "produces": [
+                    "application/json"
+                ],
+                "parameters": [
+                    {
+                        "name": "Date Interval",
+                        "in": "body",
+                        "description": "Object containing startDate and endDate",
+                        "schema": {
+                            "type": "object",
+                            "properties": {
+                                "startDate": {
+                                    "type": "string",
+                                    "format": "date",
+                                    "description": "Start date of the interval"
+                                },
+                                "endDate": {
+                                    "type": "string",
+                                    "format": "date",
+                                    "description": "End date of the interval"
+                                }
+                            },
+                            "required": [
+                                "startDate",
+                                "endDate"
+                            ]
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "type": "array"
+                    }
+                },
+                "401": {
+                    "description": "Unauthorized access"
+                },
+                "404": {
+                    "description": "Hotel Not Found"
+                },
+                "500": {
+                    "description": "Server error"
+                }
+            }
+        },
+        "/reservations/validateTimeInterval": {
+            "post": {
+                "summary": "Validate Time Interval",
+                "tags": [
+                    "Reservation"
+                ],
+                "description": "Validate Time Interval",
+                "produces": [
+                    "application/json"
+                ],
+                "parameters": [
+                    {
+                        "name": "Date Interval",
+                        "in": "body",
+                        "description": "Object containing startDate and endDate",
+                        "schema": {
+                            "type": "object",
+                            "properties": {
+                                "startDate": {
+                                    "type": "string",
+                                    "format": "date",
+                                    "description": "Start date of the interval"
+                                },
+                                "endDate": {
+                                    "type": "string",
+                                    "format": "date",
+                                    "description": "End date of the interval"
+                                }
+                            },
+                            "required": [
+                                "startDate",
+                                "endDate"
+                            ]
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Intervalo válido",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "valid": {
+                                            "type": "boolean",
+                                            "example": true
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "description": "Unauthorized access"
+                    },
+                    "400": {
+                        "description": "Intervalo inválido",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "error": {
+                                            "type": "string",
+                                            "example": "Invalid time interval"
+                                        },
+                                        "valid": {
+                                            "type": "boolean",
+                                            "example": false
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/reservations/create": {
+            "post": {
+                "summary": "Create Reservation",
+                "tags": [
+                    "Reservation"
+                ],
+                "consumes": [
+                    "multipart/form-data"
+                ],
+                "parameters": [
+                    {
+                        "name": "address[street]",
+                        "in": "formData",
+                        "type": "string",
+                        "required": true,
+                        "description": "Street of the reservation"
+                    },
+                    {
+                        "name": "address[country]",
+                        "in": "formData",
+                        "type": "string",
+                        "required": true,
+                        "description": "Country of the reservation"
+                    },
+                    {
+                        "name": "address[city]",
+                        "in": "formData",
+                        "type": "string",
+                        "required": true,
+                        "description": "City of the reservation"
+                    },
+                    {
+                        "name": "address[postalCode]",
+                        "in": "formData",
+                        "type": "string",
+                        "required": true,
+                        "description": "postalCode of the reservation(4000-400)"
+                    },
+                    {
+                        "name": "hotel",
+                        "in": "formData",
+                        "type": "string",
+                        "required": true,
+                        "description": "Id of the hotel"
+                    },
+                    {
+                        "name": "client",
+                        "in": "formData",
+                        "type": "string",
+                        "required": true,
+                        "description": "Id of the client"
+                    },
+                    {
+                        "name": "bedroom",
+                        "in": "formData",
+                        "type": "string",
+                        "required": true,
+                        "description": "Id of the bedroom"
+                    },
+                    {
+                        "name": "startDate",
+                        "in": "formData",
+                        "type": "string",
+                        "format": "date",
+                        "required": true,
+                        "description": "Start date of reservation (YYYY-MM-DD)"
+                    },
+                    {
+                        "name": "endDate",
+                        "in": "formData",
+                        "type": "string",
+                        "format": "date",
+                        "required": true,
+                        "description": "End date of reservation (YYYY-MM-DD)"
+                    },
+                    {
+                        "name": "petName",
+                        "in": "formData",
+                        "type": "string",
+                        "required": true,
+                        "description": "Name of the pet"
+                    },
+                    {
+                        "name": "petCategory",
+                        "in": "formData",
+                        "type": "string",
+                        "required": true,
+                        "description": "Category of the pet"
+                    },
+                    {
+                        "name": "petBreed",
+                        "in": "formData",
+                        "type": "string",
+                        "required": false,
+                        "description": "Breed of the pet"
+                    },
+                    {
+                        "name": "specialInstructions",
+                        "in": "formData",
+                        "type": "string",
+                        "required": false,
+                        "description": "Special instructions for the reservation"
+                    },
+                    {
+                        "name": "pricePerDay",
+                        "in": "formData",
+                        "type": "number",
+                        "required": true,
+                        "description": "Price per day for the reservation"
+                    },
+                    {
+                        "name": "totalPrice",
+                        "in": "formData",
+                        "type": "number",
+                        "required": true,
+                        "description": "Total price for the reservation"
+                    },
+                    {
+                        "name": "extras",
+                        "in": "formData",
+                        "type": "array",
+                        "items": {
+                            "type": "string"
+                        },
+                        "required": false,
+                        "collectionFormat": "multi",
+                        "description": "Extra items included in the reservation (array of ids)"
+                    },
+                    {
+                        "name": "selectedBedroomPackages",
+                        "in": "formData",
+                        "type": "array",
+                        "items": {
+                            "type": "string"
+                        },
+                        "required": false,
+                        "collectionFormat": "multi",
+                        "description": "Selected bedroom packages (array of ids)"
+                    },
+                    {
+                        "name": "discount",
+                        "in": "formData",
+                        "type": "number",
+                        "required": false,
+                        "description": "Discount applied to the reservation"
+                    },
+                    {
+                        "name": "petPhoto",
+                        "in": "formData",
+                        "type": "file",
+                        "required": true,
+                        "description": "Animal Photo"
+                    },
+                    {
+                        "name": "vaccinationImage",
+                        "in": "formData",
+                        "type": "file",
+                        "required": false,
+                        "description": "Animal Vaccination Foto"
+                    }
+                ],
+                "responses": {
+                    "201": {
+                        "description": "Reservation created successfully",
+                        "schema": {
+                            "$ref": "#/definitions/Reservation"
+                        }
+                    },
+                    "401": {
+                        "description": "Unauthorized access"
+                    },
+                    "404": {
+                        "description": "Client Not Found"
+                    },
+                    "500": {
+                        "description": "Internal Error"
+                    }
+                }
+            }
+        },
+        "/reservations/client/create": {
+            "post": {
+                "summary": "Create Reservation by Client",
+                "tags": [
+                    "Reservation"
+                ],
+                "consumes": [
+                    "multipart/form-data"
+                ],
+                "parameters": [
+                    {
+                        "name": "address[street]",
+                        "in": "formData",
+                        "type": "string",
+                        "required": true,
+                        "description": "Street of the reservation"
+                    },
+                    {
+                        "name": "address[country]",
+                        "in": "formData",
+                        "type": "string",
+                        "required": true,
+                        "description": "Country of the reservation"
+                    },
+                    {
+                        "name": "address[city]",
+                        "in": "formData",
+                        "type": "string",
+                        "required": true,
+                        "description": "City of the reservation"
+                    },
+                    {
+                        "name": "address[postalCode]",
+                        "in": "formData",
+                        "type": "string",
+                        "required": true,
+                        "description": "postalCode of the reservation(4000-400)"
+                    },
+                    {
+                        "name": "hotel",
+                        "in": "formData",
+                        "type": "string",
+                        "required": true,
+                        "description": "Id of the hotel"
+                    },
+                    {
+                        "name": "client",
+                        "in": "formData",
+                        "type": "string",
+                        "required": true,
+                        "description": "Id of the client"
+                    },
+                    {
+                        "name": "bedroom",
+                        "in": "formData",
+                        "type": "string",
+                        "required": true,
+                        "description": "Id of the bedroom"
+                    },
+                    {
+                        "name": "startDate",
+                        "in": "formData",
+                        "type": "string",
+                        "format": "date",
+                        "required": true,
+                        "description": "Start date of reservation (YYYY-MM-DD)"
+                    },
+                    {
+                        "name": "endDate",
+                        "in": "formData",
+                        "type": "string",
+                        "format": "date",
+                        "required": true,
+                        "description": "End date of reservation (YYYY-MM-DD)"
+                    },
+                    {
+                        "name": "petName",
+                        "in": "formData",
+                        "type": "string",
+                        "required": true,
+                        "description": "Name of the pet"
+                    },
+                    {
+                        "name": "petCategory",
+                        "in": "formData",
+                        "type": "string",
+                        "required": true,
+                        "description": "Category of the pet"
+                    },
+                    {
+                        "name": "petBreed",
+                        "in": "formData",
+                        "type": "string",
+                        "required": false,
+                        "description": "Breed of the pet"
+                    },
+                    {
+                        "name": "specialInstructions",
+                        "in": "formData",
+                        "type": "string",
+                        "required": false,
+                        "description": "Special instructions for the reservation"
+                    },
+                    {
+                        "name": "pricePerDay",
+                        "in": "formData",
+                        "type": "number",
+                        "required": true,
+                        "description": "Price per day for the reservation"
+                    },
+                    {
+                        "name": "totalPrice",
+                        "in": "formData",
+                        "type": "number",
+                        "required": true,
+                        "description": "Total price for the reservation"
+                    },
+                    {
+                        "name": "extras",
+                        "in": "formData",
+                        "type": "array",
+                        "items": {
+                            "type": "string"
+                        },
+                        "required": false,
+                        "collectionFormat": "multi",
+                        "description": "Extra items included in the reservation (array of ids)"
+                    },
+                    {
+                        "name": "selectedBedroomPackages",
+                        "in": "formData",
+                        "type": "array",
+                        "items": {
+                            "type": "string"
+                        },
+                        "required": false,
+                        "collectionFormat": "multi",
+                        "description": "Selected bedroom packages (array of ids)"
+                    },
+                    {
+                        "name": "discount",
+                        "in": "formData",
+                        "type": "number",
+                        "required": false,
+                        "description": "Discount applied to the reservation"
+                    },
+                    {
+                        "name": "petPhoto",
+                        "in": "formData",
+                        "type": "file",
+                        "required": true,
+                        "description": "Animal Photo"
+                    },
+                    {
+                        "name": "vaccinationImage",
+                        "in": "formData",
+                        "type": "file",
+                        "required": false,
+                        "description": "Animal Vaccination Foto"
+                    }
+                ],
+                "responses": {
+                    "201": {
+                        "description": "Reservation created successfully",
+                        "schema": {
+                            "$ref": "#/definitions/Reservation"
+                        }
+                    },
+                    "401": {
+                        "description": "Unauthorized access"
+                    },
+                    "404": {
+                        "description": "Client Not Found"
+                    },
+                    "500": {
+                        "description": "Internal Error"
+                    }
+                }
+            }
+        },
+        "/reservations/{id}/update": {
+            "parameters": [
+                {
+                    "name": "id",
+                    "in": "path",
+                    "required": true,
+                    "description": "ID of reservation that we want to find",
+                    "type": "string"
+                }
+            ],
+            "post": {
+                "summary": "Update Reservation",
+                "tags": [
+                    "Reservation"
+                ],
+                "consumes": [
+                    "multipart/form-data"
+                ],
+                "parameters": [
+                    {
+                        "name": "address[street]",
+                        "in": "formData",
+                        "type": "string",
+                        "required": true,
+                        "description": "Street of the reservation"
+                    },
+                    {
+                        "name": "address[country]",
+                        "in": "formData",
+                        "type": "string",
+                        "required": true,
+                        "description": "Country of the reservation"
+                    },
+                    {
+                        "name": "address[city]",
+                        "in": "formData",
+                        "type": "string",
+                        "required": true,
+                        "description": "City of the reservation"
+                    },
+                    {
+                        "name": "address[postalCode]",
+                        "in": "formData",
+                        "type": "string",
+                        "required": true,
+                        "description": "postalCode of the reservation(4000-400)"
+                    },
+                    {
+                        "name": "hotel",
+                        "in": "formData",
+                        "type": "string",
+                        "required": true,
+                        "description": "Id of the hotel"
+                    },
+                    {
+                        "name": "client",
+                        "in": "formData",
+                        "type": "string",
+                        "required": true,
+                        "description": "Id of the client"
+                    },
+                    {
+                        "name": "bedroom",
+                        "in": "formData",
+                        "type": "string",
+                        "required": true,
+                        "description": "Id of the bedroom"
+                    },
+                    {
+                        "name": "startDate",
+                        "in": "formData",
+                        "type": "string",
+                        "format": "date",
+                        "required": true,
+                        "description": "Start date of reservation (YYYY-MM-DD)"
+                    },
+                    {
+                        "name": "endDate",
+                        "in": "formData",
+                        "type": "string",
+                        "format": "date",
+                        "required": true,
+                        "description": "End date of reservation (YYYY-MM-DD)"
+                    },
+                    {
+                        "name": "petName",
+                        "in": "formData",
+                        "type": "string",
+                        "required": true,
+                        "description": "Name of the pet"
+                    },
+                    {
+                        "name": "petCategory",
+                        "in": "formData",
+                        "type": "string",
+                        "required": true,
+                        "description": "Category of the pet"
+                    },
+                    {
+                        "name": "petBreed",
+                        "in": "formData",
+                        "type": "string",
+                        "required": false,
+                        "description": "Breed of the pet"
+                    },
+                    {
+                        "name": "specialInstructions",
+                        "in": "formData",
+                        "type": "string",
+                        "required": false,
+                        "description": "Special instructions for the reservation"
+                    },
+                    {
+                        "name": "pricePerDay",
+                        "in": "formData",
+                        "type": "number",
+                        "required": true,
+                        "description": "Price per day for the reservation"
+                    },
+                    {
+                        "name": "totalPrice",
+                        "in": "formData",
+                        "type": "number",
+                        "required": true,
+                        "description": "Total price for the reservation"
+                    },
+                    {
+                        "name": "extras",
+                        "in": "formData",
+                        "type": "array",
+                        "items": {
+                            "type": "string"
+                        },
+                        "required": false,
+                        "collectionFormat": "multi",
+                        "description": "Extra items included in the reservation (array of ids)"
+                    },
+                    {
+                        "name": "selectedBedroomPackages",
+                        "in": "formData",
+                        "type": "array",
+                        "items": {
+                            "type": "string"
+                        },
+                        "required": false,
+                        "collectionFormat": "multi",
+                        "description": "Selected bedroom packages (array of ids)"
+                    },
+                    {
+                        "name": "discount",
+                        "in": "formData",
+                        "type": "number",
+                        "required": false,
+                        "description": "Discount applied to the reservation"
+                    },
+                    {
+                        "name": "petPhoto",
+                        "in": "formData",
+                        "type": "file",
+                        "required": true,
+                        "description": "Animal Photo"
+                    },
+                    {
+                        "name": "vaccinationImage",
+                        "in": "formData",
+                        "type": "file",
+                        "required": false,
+                        "description": "Animal Vaccination Foto"
+                    }
+                ],
+                "responses": {
+                    "201": {
+                        "description": "Reservation created successfully",
+                        "schema": {
+                            "$ref": "#/definitions/Reservation"
+                        }
+                    },
+                    "401": {
+                        "description": "Unauthorized access"
+                    },
+                    "404": {
+                        "description": "Client Not Found"
+                    },
+                    "500": {
+                        "description": "Internal Error"
+                    }
+                }
+            }
+        }
+    },
+    "definitions": {
+        "Address": {
+            "type": "object",
+            "properties": {
+                "country": {
+                    "type": "string",
+                    "required": [
+                        true,
+                        "Country is required."
+                    ],
+                    "pattern": "^[a-zA-Z\\s]*$",
+                    "errorMessage": "Country name should contain only letters."
+                },
+                "city": {
+                    "type": "string",
+                    "required": [
+                        true,
+                        "City is required."
+                    ],
+                    "pattern": "^[a-zA-Z\\s]*$",
+                    "errorMessage": "City name should contain only letters."
+                },
+                "street": {
+                    "type": "string",
+                    "required": [
+                        true,
+                        "Street is required."
+                    ]
+                },
+                "postalCode": {
+                    "type": "string",
+                    "required": [
+                        true,
+                        "Postal code is required."
+                    ],
+                    "pattern": "^\\d{4}-\\d{3}$",
+                    "errorMessage": "Postal code should be in the format XXXX-XXX."
+                }
+            }
+        },
+        "Client": {
+            "type": "object",
+            "properties": {
+                "name": {
+                    "type": "string",
+                    "required": [
+                        true,
+                        "Name is required."
+                    ]
+                },
+                "email": {
+                    "type": "string",
+                    "unique": true,
+                    "required": [
+                        true,
+                        "Email is required."
+                    ]
+                },
+                "phone": {
+                    "type": "string",
+                    "required": [
+                        true,
+                        "Phone number is required."
+                    ]
+                },
+                "password": {
+                    "type": "string",
+                    "required": [
+                        true,
+                        "Password is required."
+                    ]
+                },
+                "address": {
+                    "type": "object",
+                    "$ref": "#/definitions/Address",
+                    "required": [
+                        true,
+                        "Address is required."
+                    ]
+                },
+                "active": {
+                    "type": "boolean",
+                    "default": true
+                },
+                "discounts": {
+                    "type": "array",
+                    "items": {
+                        "type": "string",
+                        "format": "objectId",
+                        "ref": "Discount"
+                    }
+                },
+                "reservations": {
+                    "type": "array",
+                    "items": {
+                        "type": "string",
+                        "format": "objectId",
+                        "ref": "Reservation"
+                    }
+                }
+            },
+            "timestamps": true
+        },
+        "Employee": {
+            "type": "object",
+            "properties": {
+                "username": {
+                    "type": "string",
+                    "required": [
+                        true,
+                        "Username is required!"
+                    ]
+                },
+                "email": {
+                    "type": "string",
+                    "required": [
+                        true,
+                        "Email is required!"
+                    ],
+                    "unique": true,
+                    "lowercase": true,
+                    "validate": [
+                        "isEmail",
+                        "Please enter a valid email."
+                    ]
+                },
+                "password": {
+                    "type": "string",
+                    "required": [
+                        true,
+                        "Password is required!"
+                    ]
+                },
+                "admin": {
+                    "type": "boolean",
+                    "default": false
+                },
+                "active": {
+                    "type": "boolean",
+                    "default": true
+                }
+            },
+            "timestamps": true
+        },
+        "Bedroom": {
+            "type": "object",
+            "properties": {
+                "number": {
+                    "type": "integer",
+                    "unique": true,
+                    "sequence": {
+                        "type": "string",
+                        "default": "bedroom_sequence"
+                    }
+                },
+                "type": {
+                    "type": "string",
+                    "required": [
+                        true,
+                        "Type is required."
+                    ],
+                    "enum": [
+                        "Standard",
+                        "Deluxe",
+                        "Premium",
+                        "Luxury"
+                    ]
+                },
+                "size": {
+                    "type": "number",
+                    "validate": {
+                        "function": "function (v) { return v > 0; }",
+                        "errorMessage": "Size should be a positive number."
+                    }
+                },
+                "pricePerNight": {
+                    "type": "number",
+                    "required": [
+                        true,
+                        "Price per night is required."
+                    ]
+                },
+                "active": {
+                    "type": "boolean",
+                    "default": true
+                },
+                "packages": {
+                    "type": "array",
+                    "items": {
+                        "type": "string",
+                        "format": "objectId",
+                        "ref": "Package"
+                    }
+                },
+                "features": {
+                    "type": "string",
+                    "format": "objectId",
+                    "ref": "RoomFeatures"
+                },
+                "rentalCount": {
+                    "type": "integer",
+                    "default": 0
+                }
+            },
+            "timestamps": true
+        },
+        "RoomFeature": {
+            "type": "object",
+            "properties": {
+                "features": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    }
+                },
+                "bedroom": {
+                    "type": "string",
+                    "format": "objectId",
+                    "ref": "Bedroom"
+                }
+            }
+        },
+        "Package": {
+            "type": "object",
+            "properties": {
+                "name": {
+                    "type": "string",
+                    "required": [
+                        true,
+                        "Package name is required."
+                    ]
+                },
+                "description": {
+                    "type": "string"
+                },
+                "price": {
+                    "type": "number",
+                    "required": [
+                        true,
+                        "Package price is required."
+                    ]
+                },
+                "type": {
+                    "type": "string",
+                    "required": [
+                        true,
+                        "Package type is required."
+                    ],
+                    "enum": [
+                        "deluxe",
+                        "premium",
+                        "standard",
+                        "basic",
+                        "luxury"
+                    ]
+                },
+                "rentalCount": {
+                    "type": "integer",
+                    "default": 0
+                }
+            },
+            "timestamps": true
+        },
+        "Extra": {
+            "type": "object",
+            "properties": {
+                "name": {
+                    "type": "string",
+                    "required": [
+                        true,
+                        "Extra name is required."
+                    ]
+                },
+                "description": {
+                    "type": "string"
+                },
+                "price": {
+                    "type": "number",
+                    "required": [
+                        true,
+                        "Extra price is required."
+                    ]
+                }
+            },
+            "timestamps": true
+        },
+        "Discount": {
+            "type": "object",
+            "properties": {
+                "codigoDesconto": {
+                    "type": "string",
+                    "required": true,
+                    "unique": true
+                },
+                "valorDesconto": {
+                    "type": "number",
+                    "required": true
+                },
+                "used": {
+                    "type": "boolean",
+                    "default": false
+                }
+            }
+        },
+        "Hotel": {
+            "type": "object",
+            "properties": {
+                "name": {
+                    "type": "string",
+                    "required": [
+                        true,
+                        "Hotel name is required."
+                    ]
+                },
+                "address": {
+                    "type": "object",
+                    "$ref": "#/definitions/Address",
+                    "required": [
+                        true,
+                        "Address is required."
+                    ]
+                },
+                "bedrooms": {
+                    "type": "array",
+                    "items": {
+                        "type": "string",
+                        "format": "objectId",
+                        "ref": "Bedroom"
+                    }
+                },
+                "extras": {
+                    "type": "array",
+                    "items": {
+                        "type": "string",
+                        "format": "objectId",
+                        "ref": "Extra"
+                    }
+                }
+            },
+            "timestamps": true
+        },
+        "Reservation": {
+            "type": "object",
+            "properties": {
+                "address": {
+                    "type": "object",
+                    "$ref": "#/definitions/Address",
+                    "required": [
+                        true,
+                        "Address is required."
+                    ]
+                },
+                "hotel": {
+                    "type": "string",
+                    "format": "objectId",
+                    "ref": "Hotel",
+                    "required": true
+                },
+                "client": {
+                    "type": "string",
+                    "format": "objectId",
+                    "ref": "Client",
+                    "required": true
+                },
+                "bedroom": {
+                    "type": "string",
+                    "format": "objectId",
+                    "ref": "Bedroom",
+                    "required": true
+                },
+                "startDate": {
+                    "type": "string",
+                    "format": "date-time",
+                    "required": [
+                        true,
+                        "Start date is required."
+                    ]
+                },
+                "endDate": {
+                    "type": "string",
+                    "format": "date-time",
+                    "required": [
+                        true,
+                        "End date is required."
+                    ]
+                },
+                "petName": {
+                    "type": "string",
+                    "required": [
+                        true,
+                        "Pet name is required."
+                    ]
+                },
+                "petCategory": {
+                    "type": "string",
+                    "required": [
+                        true,
+                        "Pet category is required."
+                    ]
+                },
+                "petBreed": {
+                    "type": "string",
+                    "default": ""
+                },
+                "petPhoto": {
+                    "type": "string",
+                    "required": [
+                        true,
+                        "Pet Photo is required."
+                    ]
+                },
+                "vaccination": {
+                    "type": "string",
+                    "default": ""
+                },
+                "specialInstructions": {
+                    "type": "string",
+                    "default": ""
+                },
+                "pricePerDay": {
+                    "type": "number",
+                    "required": [
+                        true,
+                        "Price per day is required."
+                    ]
+                },
+                "extras": {
+                    "type": "array",
+                    "items": {
+                        "type": "string",
+                        "format": "objectId",
+                        "ref": "Extra"
+                    }
+                },
+                "totalPrice": {
+                    "type": "number"
+                },
+                "status": {
+                    "type": "string",
+                    "enum": [
+                        "Pending",
+                        "Confirmed",
+                        "Paid",
+                        "Canceled"
+                    ],
+                    "default": "Pending"
+                },
+                "selectedBedroomPackages": {
+                    "type": "array",
+                    "items": {
+                        "type": "string",
+                        "format": "objectId",
+                        "ref": "Package"
+                    }
+                },
+                "selectedHotelPackages": {
+                    "type": "array",
+                    "items": {
+                        "type": "string",
+                        "format": "objectId",
+                        "ref": "Package"
+                    }
+                }
+            },
+            "timestamps": true
+        },
+        "LoginRequest": {
+            "type": "object",
+            "properties": {
+                "email": {
+                    "type": "string"
+                },
+                "password": {
+                    "type": "string"
+                }
+            },
+            "required": [
+                "email",
+                "password"
+            ]
+        },
+        "RegisterRequest": {
+            "type": "object",
+            "properties": {
+                "name": {
+                    "type": "string"
+                },
+                "email": {
+                    "type": "string"
+                },
+                "password": {
+                    "type": "string"
+                }
+            },
+            "required": [
+                "name",
+                "email",
+                "password"
+            ]
+        },
+        "RegisterClientRequest": {
+            "type": "object",
+            "properties": {
+                "username": {
+                    "type": "string",
+                    "description": "Username of the client",
+                    "example": "johndoe"
+                },
+                "email": {
+                    "type": "string",
+                    "description": "Email address of the client",
+                    "example": "johndoe@example.com"
+                },
+                "password": {
+                    "type": "string",
+                    "description": "Password of the client",
+                    "example": "password123"
+                },
+                "address": {
+                    "$ref": "#/definitions/Address",
+                    "description": "Address of the client"
+                }
+            },
+            "required": [
+                "username",
+                "email",
+                "password",
+                "address"
+            ]
+        },
+        "Employees": {
+            "type": "array",
+            "$ref": "#/definitions/Employee"
+        },
+        "Clients": {
+            "type": "array",
+            "$ref": "#/definitions/Client"
+        },
+        "Bedrooms": {
+            "type": "array",
+            "$ref": "#/definitions/Bedroom"
+        },
+        "Reservations": {
+            "type": "array",
+            "$ref": "#/definitions/Reservation"
+        },
+        "Hotels": {
+            "type": "array",
+            "$ref": "#/definitions/Hotel"
+        },
+        "Extras": {
+            "type": "array",
+            "$ref": "#/definitions/Extra"
+        },
+        "RoomFeatures": {
+            "type": "array",
+            "$ref": "#/definitions/RoomFeature"
+        },
+        "Packages": {
+            "type": "array",
+            "$ref": "#/definitions/Package"
+        },
+        "Discounts": {
+            "type": "array",
+            "$ref": "#/definitions/Discount"
+        }
+    }
+}

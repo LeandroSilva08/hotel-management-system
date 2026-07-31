@@ -1,0 +1,64 @@
+<div class="p-8 mt-4">
+  <div class="shadow p-6">
+    <span class="app-title">Happy Animals</span>
+    <form [formGroup]="clientForm" (ngSubmit)="save()">
+      <div class="w-full flex flex-wrap">
+        <mat-form-field class="w-full large-field"> <!-- Added class 'large-field' -->
+          <mat-label>Nome</mat-label>
+          <input type="text" matInput placeholder="Name" formControlName="name" required/>
+        </mat-form-field>
+      </div>
+      <div class="w-full flex flex-wrap">
+        <mat-form-field class="w-full large-field"> <!-- Added class 'large-field' -->
+          <mat-label>Email</mat-label>
+          <input type="text" matInput placeholder="Email" formControlName="email" required/>
+        </mat-form-field>
+      </div>
+      <div class="w-full flex flex-wrap">
+        <mat-form-field class="w-full large-field"> <!-- Added class 'large-field' -->
+          <mat-label>Password</mat-label>
+          <input type="password" matInput placeholder="Password" formControlName="password" required/>
+        </mat-form-field>
+      </div>
+      <div class="mat-input-group">
+        <div class="pr-4"> <!-- Added class for spacing -->
+          <mat-form-field class="w-full">
+            <mat-label>Telefone</mat-label>
+            <input type="text" matInput placeholder="Telefone" formControlName="phone" required/>
+          </mat-form-field>
+        </div>
+        <div class="pl-4"> <!-- Added class for spacing -->
+          <mat-form-field class="w-full">
+            <mat-label>País</mat-label>
+            <input type="text" matInput placeholder="País" formControlName="country" required/>
+          </mat-form-field>
+        </div>
+      </div>
+      <div class="mat-input-group">
+        <div class="pr-4"> <!-- Added class for spacing -->
+          <mat-form-field class="w-full">
+            <mat-label>Cidade</mat-label>
+            <input type="text" matInput placeholder="Cidade" formControlName="city" required/>
+          </mat-form-field>
+        </div>
+        <div class="pl-4"> <!-- Added class for spacing -->
+          <mat-form-field class="w-full">
+            <mat-label>Código-Postal</mat-label>
+            <input type="text" matInput placeholder="Código-Postal" formControlName="postal-code" required/>
+          </mat-form-field>
+        </div>
+      </div>
+      <div class="mat-input-group">
+        <div class="pr-4"> <!-- Added class for spacing -->
+          <mat-form-field class="w-full">
+            <mat-label>Rua</mat-label>
+            <input type="text" matInput placeholder="Rua" formControlName="street" required/>
+          </mat-form-field>
+        </div>
+      </div>
+      <div class="flex justify-center">
+        <button mat-raised-button color="primary" [disabled]="!clientForm.valid">Salvar</button>
+      </div>
+    </form>
+  </div>
+</div>

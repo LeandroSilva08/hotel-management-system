@@ -1,0 +1,40 @@
+.full-width-table {
+    width: 100%;
+    overflow-x: auto; /* Adiciona barra de rolagem horizontal se necessário */
+  }
+  
+  .mat-elevation-z8 {
+    width: 100%;
+    padding: 16px; /* Adiciona espaçamento interno */
+    box-sizing: border-box; /* Inclui padding e border no cálculo da largura */
+    background-color: #fff; /* Define a cor de fundo da tabela */
+  }
+  
+  .flex {
+    display: flex;
+    justify-content: flex-end;
+    width: 100%; /* Garante que o contêiner tenha a mesma largura da tabela */
+  }
+  
+  .p8 {
+    padding: 8px;
+  }
+  
+  button[mat-raised-button] {
+    margin-right: 8px; /* Adiciona espaço entre os botões */
+  }
+  
+  @media (max-width: 768px) {
+    .mat-elevation-z8 {
+      padding: 8px; /* Reduz o padding em telas menores */
+    }
+  
+    .flex {
+      justify-content: center; /* Centraliza o botão Criar em telas menores */
+    }
+  
+    button[mat-raised-button] {
+      margin: 4px 0; /* Ajusta o espaçamento em telas menores */
+    }
+  }
+  

@@ -1,0 +1,26 @@
+<div class="profile-container">
+    <h2>Feature</h2>
+    
+    <div *ngIf="feature">
+      <form (ngSubmit)="updateFeature()">
+        <div class="form-group">
+            <label for="hasHeating">A/C:</label>
+            <select id="hasHeating" class="form-control" [(ngModel)]="updatedFeature.hasHeating" name="hasHeating">
+              <option [ngValue]="true">Sim</option>
+              <option [ngValue]="false">Não</option>
+            </select>
+          </div>
+          <div class="form-group-f">
+            <label for="features">Features:</label>
+            <input
+              id="features" type="text" class="form-control feature-input" [(ngModel)]="updatedFeature.features" name="features" required placeholder="Enter features separated by commas"/>
+          </div>
+        <button type="submit" class="btn btn-primary">Atualizar Feature</button>
+      </form>
+    </div>
+  
+    <div *ngIf="!feature">
+      <p>Carregando feautre...</p>
+    </div>
+  </div>
+  

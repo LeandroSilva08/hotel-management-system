@@ -1,0 +1,53 @@
+/* app.component.css */
+
+:host {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh; /* Usar min-height para garantir que a página ocupe pelo menos toda a altura do viewport */
+}
+
+.mat-toolbar {
+  position: fixed; /* Fixar a toolbar no topo da página */
+  top: 0;
+  width: 100%;
+  z-index: 1000; /* Garantir que a toolbar esteja acima do conteúdo */
+}
+
+.toolbar-spacer {
+  flex: 1; /* Empurrar os botões para a direita */
+}
+
+.landing-page-container {
+  flex: 1; /* Fazer com que o conteúdo ocupe o espaço restante */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden; /* Ocultar qualquer conteúdo que exceda o container */
+  padding: 20px; /* Adicionar padding para afastar o conteúdo das bordas da tela */
+}
+
+.landing-content {
+  text-align: center;
+  max-width: 800px;
+  width: 100%;
+}
+
+.image-container {
+  margin-bottom: 20px;
+}
+
+.text-box {
+  margin-bottom: 20px;
+}
+
+.get-started-button {
+  width: 100%;
+  max-width: 400px;
+}
+
+.title {
+  color: #1976d2; /* Cor azul */
+  margin-bottom: 20px; /* Espaço inferior abaixo do título */
+  font-size: 24px; /* Tamanho da fonte */
+  font-weight: bold; /* Negrito */
+}

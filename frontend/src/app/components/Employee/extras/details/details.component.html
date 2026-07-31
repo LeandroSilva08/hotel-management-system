@@ -1,0 +1,26 @@
+<div class="profile-container">
+    <h2>Extra</h2>
+    
+    <div *ngIf="extra">
+      <form (ngSubmit)="updateExtra()">
+        <div class="form-group">
+          <label for="name">Nome:</label>
+          <input id="name" class="form-control" [(ngModel)]="updatedExtra.name" name="name" required placeholder="{{ extra.name }}">
+        </div>
+        <div class="form-group">
+          <label for="description">Descrição:</label>
+          <input id="description" class="form-control" [(ngModel)]="updatedExtra.description" name="description" required placeholder="{{ extra.description }}">
+        </div>
+        <div class="form-group">
+          <label for="price">Preço:</label>
+          <input id="price" class="form-control" [(ngModel)]="updatedExtra.price" name="price" required placeholder="{{ extra.price }}">
+        </div>
+        <button type="submit" class="btn btn-primary">Atualizar Extra</button>
+      </form>
+    </div>
+  
+    <div *ngIf="!extra">
+      <p>Carregando extra...</p>
+    </div>
+  </div>
+  

@@ -1,0 +1,99 @@
+<div class="p-8 mt-4">
+  <div class="shadow p-6">
+    <span class="app-title">Detalhes da Reserva</span>
+    <form [formGroup]="reservationForm">
+      <div class="form-row">
+        <mat-form-field class="w-full large-field">
+          <mat-label>Data de Início</mat-label>
+          <input type="date" matInput formControlName="startDate" readonly />
+        </mat-form-field>
+        <mat-form-field class="w-full large-field">
+          <mat-label>Data de Término</mat-label>
+          <input type="date" matInput formControlName="endDate" readonly />
+        </mat-form-field>
+      </div>
+      <mat-form-field class="w-full large-field">
+        <mat-label>Estado</mat-label>
+        <input type="text" matInput formControlName="status" readonly />
+      </mat-form-field>
+      <div class="form-row">
+        <mat-form-field class="w-full large-field">
+          <mat-label>Nome do Pet</mat-label>
+          <input type="text" matInput formControlName="petName" readonly />
+        </mat-form-field>
+        <mat-form-field class="w-full large-field">
+          <mat-label>Categoria do Pet</mat-label>
+          <input type="text" matInput formControlName="petCategory" readonly />
+        </mat-form-field>
+      </div>
+      <div class="form-row">
+        <mat-form-field class="w-full large-field">
+          <mat-label>Raça do Pet</mat-label>
+          <input type="text" matInput formControlName="petBreed" readonly />
+        </mat-form-field>
+        <mat-form-field class="w-full large-field">
+          <mat-label>Instruções Especiais</mat-label>
+          <textarea matInput formControlName="specialInstructions" readonly></textarea>
+        </mat-form-field>
+        <mat-form-field class="w-full large-field">
+          <mat-label>Pet Perigoso</mat-label>
+          <input type="text" matInput [value]="isDangerousText" readonly />
+        </mat-form-field>
+      </div>
+      <div class="form-row">
+          <label>Foto de Vacinação</label>
+          <div *ngIf="vaccinationImageName">
+            <button mat-icon-button color="primary" (click)="showImage(reservation?.vaccination)">
+              <mat-icon>visibility</mat-icon>
+            </button>
+          </div>
+          <label>Foto do Pet</label>
+          <div *ngIf="petPhotoName">
+            <button mat-icon-button color="primary" (click)="showImage(reservation?.petPhoto)">
+              <mat-icon>visibility</mat-icon>
+            </button>
+          </div>
+      </div>
+      <div class="form-row">
+      <div class="form-group">
+        <label>Hotel:</label>
+        <button mat-icon-button color="primary" (click)="openHotelDialog('list')">
+          <mat-icon>visibility</mat-icon>
+        </button>
+      </div>
+    </div>
+    <div class="form-row">
+      <div class="form-group" *ngIf="reservationForm.get('startDate')?.value && reservationForm.get('endDate')?.value">
+        <label>Quarto:</label>
+        <button mat-icon-button color="primary" (click)="openBedroomDialog('list')">
+          <mat-icon>visibility</mat-icon>
+        </button>
+      </div>
+      <div class="form-group">
+        <label>Extras</label>
+        <button mat-icon-button color="primary" (click)="openExtraDialog('list')">
+          <mat-icon>visibility</mat-icon>
+        </button>
+      </div>
+    </div>
+    <div class="form-row">
+      <div class="form-group" *ngIf="bedroom">
+        <label>Pacotes</label>
+        <button mat-icon-button color="primary" (click)="openSelectedPackagesDialog('list')">
+          <mat-icon>visibility</mat-icon>
+        </button>
+      </div>
+      <div class="form-group" *ngIf="client">
+        <label>Desconto</label>
+        <button mat-icon-button color="primary" (click)="openDiscountDialog('list')">
+          <mat-icon>visibility</mat-icon>
+        </button>
+      </div>
+    </div>
+      <div class="form-group" *ngIf="totalPrice !== undefined && totalPrice !== null">
+        <mat-label>Preço total:</mat-label>
+        <span>{{ totalPrice }}€</span>
+      </div>
+    </form>
+  </div>
+</div>

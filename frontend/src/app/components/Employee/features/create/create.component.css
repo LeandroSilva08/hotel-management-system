@@ -1,0 +1,93 @@
+/* Estilo para o container externo */
+.p-8 {
+  padding: 0.3rem;
+  display: flex;
+  justify-content: center;
+}
+
+.app-title {
+  font-size: 30px;
+  color: #007bff;
+  padding-bottom: 0.6rem;
+}
+
+/* Estilo para o formulário */
+.shadow {
+  box-shadow: 0px 0px 10px rgba(0, 0, 0, 0.1);
+  border-radius: 10px;
+  padding: 1rem;
+  width: 100%;
+  max-width: 600px;
+  background-color: #fff;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* Estilo para os campos de formulário */
+.mat-form-field {
+  width: 100%;
+  margin-bottom: 0.5rem;
+}
+
+/* Estilo específico para campos grandes */
+.large-field .mat-input-element {
+  font-size: 1rem;
+  padding: 0.8rem;
+  border-radius: 5px;
+  border: 1px solid #ccc;
+  width: calc(100% - 1.6rem);
+  margin-right: 0.2rem;
+  margin-left: 0.2rem;
+}
+
+/* Estilo para rótulos dos campos */
+.mat-form-field label {
+  color: #555;
+}
+
+/* Estilo para os campos de entrada */
+.mat-input-element {
+  font-size: 1rem;
+  padding: 0.8rem;
+  border-radius: 5px;
+  border: 1px solid #ccc;
+  width: calc(100% - 1.6rem);
+  margin-right: 0.2rem;
+  margin-left: 0.2rem;
+}
+
+/* Estilo para o botão de salvar */
+.flex.justify-center {
+  display: flex;
+  justify-content: center;
+  margin-top: 0.5rem;
+}
+
+/* Estilo para o botão de salvar */
+button.mat-raised-button {
+  background-color: #007bff;
+  color: #fff;
+  font-size: 1rem;
+  padding: 0.6rem 1.5rem;
+  border-radius: 5px;
+  transition: background-color 0.3s ease;
+}
+
+/* Estilo para o botão de salvar ao passar o mouse */
+button.mat-raised-button:hover {
+  background-color: #0056b3;
+}
+
+/* Estilo para o botão de salvar quando desabilitado */
+button.mat-raised-button[disabled] {
+  background-color: #ccc;
+  color: #666;
+  cursor: not-allowed;
+}
+
+/* Adiciona margem entre a seleção (A/C) e o campo de entrada (Features) */
+.form-group {
+  margin-bottom: 1rem; /* Ajuste conforme necessário */
+}
+

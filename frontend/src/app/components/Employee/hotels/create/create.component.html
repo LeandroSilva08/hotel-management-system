@@ -1,0 +1,48 @@
+<div class="p-8 mt-4">
+  <div class="shadow p-6">
+    <span class="app-title">Criação de Hotel</span>
+    <form [formGroup]="hotelForm" (ngSubmit)="save()">
+      <div class="w-full flex flex-wrap">
+        <mat-form-field class="w-full large-field">
+          <mat-label>Nome</mat-label>
+          <input type="text" matInput placeholder="Name" formControlName="name" required />
+        </mat-form-field>
+      </div>
+      <div class="w-full flex flex-wrap">
+        <div class="w-full pr-4">
+          <mat-form-field class="w-full">
+            <mat-label>País</mat-label>
+            <input type="text" matInput placeholder="País" formControlName="country" required />
+          </mat-form-field>
+        </div>
+        <div class="w-full pl-4">
+          <mat-form-field class="w-full">
+            <mat-label>Cidade</mat-label>
+            <input type="text" matInput placeholder="Cidade" formControlName="city" required />
+          </mat-form-field>
+        </div>
+      </div>
+      <div class="w-full flex flex-wrap">
+        <div class="w-full pr-4">
+          <mat-form-field class="w-full">
+            <mat-label>Código-Postal</mat-label>
+            <input type="text" matInput placeholder="Código-Postal" formControlName="postalCode" required />
+          </mat-form-field>
+        </div>
+        <div class="w-full pl-4">
+          <mat-form-field class="w-full">
+            <mat-label>Rua</mat-label>
+            <input type="text" matInput placeholder="Rua" formControlName="street" required />
+          </mat-form-field>
+        </div>
+        <div class="form-group">
+          <label>Packages:</label>
+          <button type="button" mat-icon-button color="primary" (click)="openExtraDialog([], 'create', 'nada')"><mat-icon>visibility</mat-icon></button>
+        </div>
+      </div>
+      <div class="flex justify-center mt-4">
+        <button mat-raised-button color="primary" [disabled]="!hotelForm.valid">Criar</button>
+      </div>
+    </form>
+  </div>
+</div>
